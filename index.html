@@ -187,7 +187,7 @@ if(!location.hash&&!matchMedia('(prefers-reduced-motion:reduce)').matches)docume
 <div class="grano" aria-hidden="true"></div>
 
 <header id="cabeza"><a class="marca" href="#inicio">sarali_ph</a>
-<nav aria-label="Principal"><a href="#obra">Obra</a><a href="#series">Series</a><a href="#bitacora">Bitácora</a><a href="#contacto">Contacto</a></nav>
+<nav aria-label="Principal"><a href="#obra">Obra</a><a href="#series">Series</a><a href="#bitacora">Bitácora</a><a href="#contacto">Contacto</a><a href="#briefing" data-briefing>Solicitud</a></nav>
 <button type="button" id="luz"><i></i><span></span></button></header>
 
 <main>
@@ -213,7 +213,7 @@ if(!location.hash&&!matchMedia('(prefers-reduced-motion:reduce)').matches)docume
 <div class="placas" id="placas"></div></section>
 
 <section class="banda contacto" id="contacto"><div><h2>Escríbeme</h2><p>Cuéntame qué quieres guardar en una foto. Tu mensaje se abre en WhatsApp, listo para enviar.</p>
-<p><a class="sello" href="#briefing" data-briefing>Hacer el briefing</a></p><p class="enlaces"><a href="https://wa.me/573192485738" target="_blank" rel="noopener">WhatsApp: +57 319 248 5738</a><a href="mailto:saraliphotography@gmail.com">saraliphotography@gmail.com</a></p></div>
+<p><a class="sello" href="#briefing" data-briefing>Hacer una solicitud</a></p><p class="enlaces"><a href="https://wa.me/573192485738" target="_blank" rel="noopener">WhatsApp: +57 319 248 5738</a><a href="mailto:saraliphotography@gmail.com">saraliphotography@gmail.com</a></p></div>
 <form id="carta" novalidate>
 <label for="nombre">Nombre<input id="nombre" autocomplete="name" maxlength="120" aria-describedby="e-nombre"><small id="e-nombre"></small></label>
 <label for="correo">Correo<input id="correo" type="email" autocomplete="email" maxlength="160" aria-describedby="e-correo"><small id="e-correo"></small></label>
@@ -222,18 +222,18 @@ if(!location.hash&&!matchMedia('(prefers-reduced-motion:reduce)').matches)docume
 <div class="ancho"><button class="sello">Abrir en WhatsApp</button><output id="recibo" role="status"></output></div></form></section>
 </main>
 <footer><a href="https://www.instagram.com/sarali_ph" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/in/sara-pati%C3%B1o-b6a1785b/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.behance.net/SaraliPhotography" target="_blank" rel="noopener">Behance</a><em>Menos certezas y más ganas de seguir explorando</em>
-<p class="gris">Propuesta en borrador: las notas en primera persona y la bitácora son textos de ejemplo hasta que Sara los escriba. Los dibujos guardan el lugar de fotos que faltan.</p></footer>
+<p class="gris">Propuesta en borrador: las notas en primera persona y la bitácora son textos de ejemplo hasta que Sara los escriba. Las fotos del gato, los arcos y el concierto son provisionales.</p></footer>
 
 <dialog id="visor" aria-label="Visor de fotos"><button type="button" id="cierra" aria-label="Cerrar">✕</button><div><div id="marco"></div>
 <div id="ficha"><h2 id="v-t"></h2><dl><dd id="v-a"></dd><dd id="v-c"></dd></dl><p id="v-n"></p><div><a id="v-u" target="_blank" rel="noopener">Ver el proyecto completo</a><button type="button" id="v-p">Quiero algo así</button></div></div>
 <div class="mandos"><button type="button" id="v-i" aria-label="Foto anterior">←</button><button type="button" id="v-d" aria-label="Foto siguiente">→</button><span id="v-k"></span></div></div></dialog>
 
 <dialog id="briefing" aria-labelledby="b-titulo"><form id="b-form" novalidate>
-<div class="b-cab"><b>Briefing</b><span id="b-cuenta"></span><button type="button" id="b-x" class="redondo" aria-label="Cerrar, tus respuestas quedan guardadas">✕</button><div class="b-pista"><i id="b-barra"></i></div></div>
+<div class="b-cab"><b>Solicitud</b><span id="b-cuenta"></span><button type="button" id="b-x" class="redondo" aria-label="Cerrar, tus respuestas quedan guardadas">✕</button><div class="b-pista"><i id="b-barra"></i></div></div>
 <ol id="b-pasos"></ol>
 <div class="b-cuerpo"><h2 id="b-titulo" tabindex="-1"></h2><p id="b-intro"></p><div id="b-campos"></div>
 <p id="b-aviso" role="alert"></p>
-<div id="b-listo" hidden><p id="b-recibido" role="status"></p><button type="button" class="boton contorno" id="b-copiar">Copiar el briefing</button></div></div>
+<div id="b-listo" hidden><p id="b-recibido" role="status"></p><button type="button" class="boton contorno" id="b-copiar">Copiar la solicitud</button></div></div>
 <div class="b-pie"><button type="button" class="boton contorno" id="b-atras">Atrás</button><button type="button" class="txt" id="b-borrar">Empezar de nuevo</button><button class="boton negro" id="b-sigue">Siguiente</button><a class="boton negro" id="b-enviar" href="#briefing" target="_blank" rel="noopener">Enviar por WhatsApp</a></div>
 </form></dialog>
 
@@ -244,7 +244,6 @@ if(!location.hash&&!matchMedia('(prefers-reduced-motion:reduce)').matches)docume
    medida: [ancho, alto] de la foto; el muro respeta su encuadre
    serie:  autorretratos | cuerpo | naturaleza | umbrales
    camara: escribe aquí formato y cámara. Vacío muestra "Cámara por confirmar"
-   dibujo: guarda el lugar mientras llega la foto. Para reemplazarlo, quita "dibujo" y agrega "foto"
    ===================================================================== */
 const PROJECTS=[
 {foto:'nosub-2',medida:[870,1300],serie:'umbrales',titulo:'No Subjects',anio:'2018',camara:'',nota:'Todas las bancas vacías y una sola persona.',alt:'Bancas de una iglesia vistas desde arriba, con una sola persona sentada'},
@@ -254,15 +253,15 @@ const PROJECTS=[
 {foto:'boda14-5',medida:[1200,798],serie:'cuerpo',titulo:'Abrazo',anio:'2014',camara:'',nota:'No hizo falta ver las caras.',alt:'Dos manos abrazan una espalda con traje oscuro'},
 {foto:'andres-0',medida:[867,1300],serie:'autorretratos',titulo:'Andrés',anio:'2018',camara:'',nota:'La luz ya estaba en la pared. Solo le pedí que cerrara los ojos.',alt:'Hombre con gorra y ojos cerrados, frente a un recuadro de luz'},
 {foto:'sky-5',medida:[870,1300],serie:'umbrales',titulo:'Esquina',anio:'2018',camara:'',nota:'Un edificio, el cielo y nada más que decidir.',alt:'Esquina de un edificio contra un cielo gris'},
-{dibujo:'abeja',medida:[4,5],serie:'naturaleza',titulo:'La abeja',alt:'Dibujo de una abeja: espacio reservado para una foto'},
+{foto:'gato',medida:[650,824],serie:'naturaleza',titulo:'El gato',anio:'',camara:'',nota:'',alt:'Un gato negro de ojos claros se asoma desde lo alto de un marco de madera'},
 {foto:'natalia-0',medida:[870,1300],serie:'autorretratos',titulo:'Natalia y el caballo',anio:'2015',camara:'',nota:'Se estaban mirando antes de que yo llegara.',alt:'Un caballo se asoma por una ventana de ladrillo y una mujer lo mira desde abajo'},
 {foto:'nosub-4',medida:[871,1300],serie:'umbrales',titulo:'Ventana con reja',anio:'2018',camara:'',nota:'Siempre me pregunto quién cuelga la ropa del otro lado.',alt:'Ventana con reja blanca y una prenda colgada adentro'},
 {foto:'food-4',medida:[1200,803],serie:'naturaleza',titulo:'Tres frutas',anio:'2020',camara:'',nota:'Con poca luz, la cáscara tiene su propio cielo.',alt:'Frutas redondas de piel moteada'},
 {foto:'ninas-0',medida:[867,1300],serie:'cuerpo',titulo:'Las niñas grandes no lloran',anio:'2014',camara:'',nota:'El sombrero esconde los ojos y deja hablar a los hombros.',alt:'Mujer con sombrero de ala ancha que le cubre los ojos'},
-{dibujo:'pasillo',medida:[4,5],serie:'umbrales',titulo:'El pasillo',alt:'Dibujo de una silueta al fondo de un pasillo: espacio reservado para una foto'},
+{foto:'arcos',medida:[473,648],serie:'umbrales',titulo:'Arcos',anio:'',camara:'',nota:'',alt:'Pasillo de arcos de piedra con una ventana de luz al fondo'},
 {foto:'daniel-3',medida:[1200,1202],serie:'autorretratos',titulo:'Daniel, seis veces',anio:'2025',camara:'',nota:'Una hoja de contactos es una conversación completa.',alt:'Seis retratos de un hombre en una cuadrícula'},
 {foto:'food-1',medida:[870,1300],serie:'naturaleza',titulo:'Hoja seca',anio:'2020',camara:'',nota:'Lo que se marchita también tiene textura.',alt:'Hoja arrugada vista de cerca'},
-{dibujo:'espalda',medida:[5,4],serie:'cuerpo',titulo:'Horizonte',alt:'Dibujo de una espalda como un horizonte: espacio reservado para una foto'},
+{foto:'concierto',medida:[547,365],serie:'cuerpo',titulo:'Manos arriba',anio:'',camara:'',nota:'',alt:'Público a contraluz con los brazos en alto en un concierto'},
 {foto:'sky-1',medida:[870,1300],serie:'umbrales',titulo:'Cables',anio:'2018',camara:'',nota:'Nadie los mira, pero dibujan toda la ciudad.',alt:'Torre de una iglesia entre cables eléctricos'},
 {foto:'andres-3',medida:[867,1300],serie:'umbrales',titulo:'Entre barras',anio:'2018',camara:'',nota:'Me alejé hasta que el lugar fue más grande que él.',alt:'Un hombre visto a lo lejos entre estructuras de metal'},
 {foto:'natalia-5',medida:[871,1300],serie:'naturaleza',titulo:'Árbol',anio:'2015',camara:'',nota:'Todas las ramas llegaron primero que yo.',alt:'Árbol de muchas ramas en blanco y negro'},
@@ -272,8 +271,8 @@ const SERIES={autorretratos:'Retrato y autorretrato',cuerpo:'Cuerpo y piel',natu
 /* Placas de "Sobre mí": tres columnas; el pie va numerado como en el muro de referencia */
 const PLACAS=[
  [{foto:'sara',medida:[1110,1500],titulo:'01. Retrato y autorretrato'},{foto:'simulacro-7',medida:[1200,800],titulo:'Carretera'}],
- [{dibujo:'abeja',medida:[4,5],titulo:'02. Edición y retoque'},{dibujo:'vela',medida:[4,5],titulo:'Celebraciones pequeñas'}],
- [{foto:'natalia-0',medida:[870,1300],titulo:'03. Naturaleza y silencio'},{dibujo:'pasillo',medida:[4,5],titulo:'Umbrales'}]];
+ [{foto:'gato',medida:[650,824],titulo:'02. Edición y retoque',alt:'Un gato negro de ojos claros se asoma desde lo alto de un marco de madera'},{foto:'concierto',medida:[547,365],titulo:'Celebraciones pequeñas',alt:'Público a contraluz con los brazos en alto en un concierto'}],
+ [{foto:'natalia-0',medida:[870,1300],titulo:'03. Naturaleza y silencio'},{foto:'arcos',medida:[473,648],titulo:'Umbrales',alt:'Pasillo de arcos de piedra con una ventana de luz al fondo'}]];
 /* Bitácora: fecha, título, texto y foto */
 const BITACORA=[
  {fecha:'2018',titulo:'Mirar hacia arriba',foto:'sky-2',medida:[871,1300],alt:'Edificio bajo un cielo de nubes densas',texto:'Caminé toda la tarde con la cabeza hacia arriba. La ciudad de siempre, pero sin gente y sin prisa: concreto, cables y una nube que no se decidía.'},
@@ -324,18 +323,11 @@ const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ruta=(f,chica)=>EMB?.[f]||(/[./]/.test(f)?f:`fotos/${f}${chica?'-700':''}.webp`);
 const hay=f=>!EMB||!!EMB[f];
-/* Dibujos que guardan el lugar de una foto */
-const D=(v,h)=>`<svg viewBox="${v}" preserveAspectRatio="xMidYMid slice" role="img">${h}</svg>`;
-const DIBUJOS={
-abeja:D('0 0 400 500','<defs><radialGradient id="ab" cx=".4" cy=".35" r=".9"><stop stop-color="#dad8d4"/><stop offset="1" stop-color="#a19f9b"/></radialGradient><radialGradient id="ab2" cx=".4" cy=".3" r=".8"><stop stop-color="#77746f"/><stop offset="1" stop-color="#1d1b1a"/></radialGradient></defs><rect width="400" height="500" fill="url(#ab)"/><g fill="#6d6b68" opacity=".38"><ellipse cx="222" cy="330" rx="86" ry="34" transform="rotate(24 222 330)"/><ellipse cx="296" cy="262" rx="70" ry="17" transform="rotate(14 296 262)"/></g><g fill="none" stroke="#201e1d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M160 262l-30 30 6 46M184 272l-14 44 20 36M212 270l20 40-6 44M134 196l-24 20-4 34M142 188l-34 2-20 26"/></g><g fill="#eceae5" fill-opacity=".55" stroke="#5b5855" stroke-width="1.6"><path d="M190 206C240 150 330 142 368 172C350 214 262 232 194 218Z"/><path d="M196 222C250 206 316 224 336 252C300 268 226 256 194 232Z"/><path d="M194 210C250 190 310 176 362 174M214 206l40 14M262 190l28 24M306 180l14 26" fill="none"/></g><path d="M196 226C246 226 268 270 254 316C240 344 206 338 192 304C182 276 178 240 196 226Z" fill="url(#ab2)"/><path d="M190 262q34-14 68-2M192 288q34-14 66-2M200 312q28-12 50-2" fill="none" stroke="#a9a59f" stroke-width="6" opacity=".55"/><circle cx="184" cy="226" r="42" fill="url(#ab2)"/><path d="M150 206l-8-10M162 194l-4-12M180 186v-12M198 188l5-11M214 200l9-8M146 224l-12-2" stroke="#4a4744" stroke-width="3" stroke-linecap="round"/><ellipse cx="140" cy="204" rx="22" ry="27" fill="#2a2827" transform="rotate(-18 140 204)"/><ellipse cx="133" cy="200" rx="9" ry="16" fill="#0d0c0c" transform="rotate(-18 133 200)"/><path d="M129 192q4-6 9-5" stroke="#d8d5cf" stroke-width="2" fill="none"/>'),
-pasillo:D('0 0 400 500','<defs><linearGradient id="pa" x2="0" y2="1"><stop stop-color="#e6e4df"/><stop offset="1" stop-color="#9b9893"/></linearGradient><linearGradient id="pb" x2="0" y2="1"><stop stop-color="#8f8c87"/><stop offset="1" stop-color="#191817"/></linearGradient><linearGradient id="pc"><stop stop-color="#121110"/><stop offset="1" stop-color="#2b2927"/></linearGradient></defs><rect width="400" height="500" fill="#141312"/><path d="M0 0L158 96V322L0 500Z" fill="url(#pc)"/><path d="M400 0L258 96V322L400 500Z" fill="#1c1a19"/><path d="M0 0H400L258 96H158Z" fill="#0b0a0a"/><path d="M158 322H258L400 500H0Z" fill="#1f1d1c"/><path d="M164 322H252L300 500H118Z" fill="url(#pb)"/><path d="M150 348H272M132 386H290M104 436H320" stroke="#0f0e0d" stroke-width="2"/><rect x="158" y="96" width="100" height="226" fill="#0d0c0c"/><rect x="170" y="112" width="76" height="210" fill="url(#pa)"/><path d="M176 250V206h12v-16h12v24h10v-34h12v44h10v-16h8v42Z" fill="#7f7c77" opacity=".6"/><path d="M170 250H246M208 112V250M186 250v72M202 250v72M218 250v72M234 250v72" stroke="#33302e" stroke-width="2.4"/><path d="M190 322l6-58c-6-16-4-34 4-42a10 11 0 1 1 13 0c8 10 9 26 6 42l7 58h-12l-6-44-6 44Z" fill="#0b0a0a"/><path d="M194 324h28l10 96h-44Z" fill="#0b0a0a" opacity=".45"/>'),
-vela:D('0 0 400 500','<defs><radialGradient id="ve" cx=".5" cy=".38" r=".75"><stop stop-color="#8d8a85"/><stop offset=".5" stop-color="#4a4845"/><stop offset="1" stop-color="#181716"/></radialGradient><radialGradient id="vl"><stop stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="400" height="500" fill="url(#ve)"/><path d="M0 372H400V500H0Z" fill="#cbc8c2"/><path d="M0 392L400 380V398L0 414ZM0 436L400 420V442L0 462ZM0 484L400 466V492L0 500Z" fill="#54514d"/><ellipse cx="206" cy="418" rx="156" ry="34" fill="#2b2928" opacity=".45"/><ellipse cx="200" cy="406" rx="152" ry="32" fill="#eceae5"/><ellipse cx="200" cy="402" rx="116" ry="21" fill="#d5d2cc"/><path d="M112 398L128 322L292 300L304 384Q220 420 112 398Z" fill="#b5b1aa"/><path d="M128 322L198 276L292 300Z" fill="#f3f1ec"/><path d="M121 356Q210 366 299 340L300 354Q210 382 118 370Z" fill="#f0eee9"/><circle cx="208" cy="166" r="118" fill="url(#vl)"/><rect x="201" y="194" width="14" height="102" fill="#e9e6e0"/><path d="M201 214l14-10v10l-14 10ZM201 244l14-10v10l-14 10ZM201 274l14-10v10l-14 10Z" fill="#6a6763"/><path d="M208 194v-14" stroke="#1a1918" stroke-width="3"/><path d="M208 184C190 172 200 146 209 126C219 146 226 172 208 184Z" fill="#fff"/>'),
-espalda:D('0 0 500 400','<defs><linearGradient id="es" x2="0" y2="1"><stop stop-color="#a5a29d"/><stop offset="1" stop-color="#77746f"/></linearGradient><linearGradient id="eb" x2="0" y2="1"><stop stop-color="#5d5a56"/><stop offset=".45" stop-color="#302e2c"/><stop offset="1" stop-color="#0c0b0b"/></linearGradient><linearGradient id="ec" x2="0" y2="1"><stop stop-color="#716e69"/><stop offset="1" stop-color="#1c1b1a"/></linearGradient></defs><rect width="500" height="400" fill="url(#es)"/><path d="M0 214C70 222 128 250 214 246C300 240 352 178 432 186C470 190 490 204 500 212V400H0Z" fill="url(#eb)"/><path d="M0 168C62 172 110 196 176 194C240 190 290 184 344 190C396 194 440 184 462 200C452 214 408 212 372 214C316 220 262 244 196 248C120 250 60 224 0 214Z" fill="url(#ec)"/><path d="M0 168C62 172 110 196 176 194C240 190 290 184 344 190" fill="none" stroke="#c9c6c0" stroke-width="1.600" opacity=".7"/><path d="M262 198c14 8 22 14 36 12M276 194c4 10 10 18 20 24M250 204c8 4 14 12 16 20" fill="none" stroke="#1a1918" stroke-width="2.500" opacity=".7"/>')};
 const razon=p=>p.medida[0]/p.medida[1];
-const arte=(p,chica)=>p.dibujo?DIBUJOS[p.dibujo]:`<img src="${esc(ruta(p.foto,chica))}" alt="${esc(p.alt||p.titulo)}" loading="lazy" draggable="false">`;
+const arte=(p,chica)=>`<img src="${esc(ruta(p.foto,chica))}" alt="${esc(p.alt||p.titulo)}" loading="lazy" draggable="false">`;
 const camara=p=>p.camara||'Cámara por confirmar';
 const LAPIZ='<svg class="lapiz" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M4 2.500C35 1 70 3.500 98 1.500C97 32 99.500 66 97.500 98C66 96.500 33 99.500 2 97.500C3.500 66 .8 34 2.500 1C6 .5 12 3 18 4"/></svg>';
-const copia=(p,i,g)=>`<button type="button" class="copia" data-g="${g}" data-i="${i}" style="--r:${razon(p).toFixed(4)}"><span class="f">${arte(p,1)}${g==='muro'?`<span class="nota">${p.dibujo?'Espacio reservado para una foto':esc([p.anio,camara(p)].filter(Boolean).join(', '))}${p.nota?`<em>${esc(p.nota)}</em>`:''}</span>`:''}${LAPIZ}</span><span class="pie"><span>${esc(p.titulo)}</span>${g==='muro'&&p.anio?`<span class="gris">${esc(p.anio)}</span>`:''}</span></button>`;
+const copia=(p,i,g)=>`<button type="button" class="copia" data-g="${g}" data-i="${i}" style="--r:${razon(p).toFixed(4)}"><span class="f">${arte(p,1)}${g==='muro'?`<span class="nota">${esc([p.anio,camara(p)].filter(Boolean).join(', '))}${p.nota?`<em>${esc(p.nota)}</em>`:''}</span>`:''}${LAPIZ}</span><span class="pie"><span>${esc(p.titulo)}</span>${g==='muro'&&p.anio?`<span class="gris">${esc(p.anio)}</span>`:''}</span></button>`;
 
 /* ---------- Muro: filas de alturas distintas, sin recortar ninguna foto ---------- */
 const GRUPOS={};let serie='todo',modo='';
@@ -382,7 +374,7 @@ $('dias').innerHTML=BITACORA.map(b=>`<article><img src="${esc(ruta(b.foto,0))}" 
 const V=$('visor');let grupo=[],pos=0;
 const mostrar=()=>{const p=grupo[pos],m=$('marco');m.classList.add('cambia');
   setTimeout(()=>{m.innerHTML=arte(p).replace('xMidYMid slice','xMidYMid meet').replace(' loading="lazy"','');m.classList.remove('cambia')},V.open?160:0);
-  $('v-t').textContent=p.titulo.replace(/^\d\d\. /,'');$('v-a').textContent=p.anio||'';$('v-c').textContent=p.dibujo?'Espacio reservado para una foto':camara(p);
+  $('v-t').textContent=p.titulo.replace(/^\d\d\. /,'');$('v-a').textContent=p.anio||'';$('v-c').textContent=camara(p);
   $('v-n').textContent=p.nota||p.texto||'';$('v-u').hidden=!p.url;if(p.url)$('v-u').href=p.url;$('v-p').hidden=!p.encargo;$('v-p').dataset.briefing=p.encargo||'';
   $('v-k').textContent=`${pos+1} de ${grupo.length}`;
   for(const d of[1,-1]){const q=grupo[(pos+d+grupo.length)%grupo.length];if(q.foto)new Image().src=ruta(q.foto)}};
@@ -399,7 +391,7 @@ const nombrarLuz=()=>{const o=raizLuz.dataset.luz==='oscuro';$('luz').lastElemen
 $('luz').onclick=()=>{raizLuz.dataset.luz=raizLuz.dataset.luz==='oscuro'?'dia':'oscuro';try{localStorage.setItem('sarali-luz',raizLuz.dataset.luz)}catch{}nombrarLuz()};nombrarLuz();
 
 /* ---------- Encabezado y sección activa ---------- */
-const enlacesNav=[...document.querySelectorAll('header nav a')];
+const enlacesNav=[...document.querySelectorAll('header nav a:not([data-briefing])')];
 const mirarScroll=()=>{$('cabeza').classList.toggle('fijo',scrollY>$('inicio').offsetHeight-90);let a=null;for(const l of enlacesNav)if(document.querySelector(l.hash).getBoundingClientRect().top<innerHeight*.4)a=l;for(const l of enlacesNav)l===a?l.setAttribute('aria-current','true'):l.removeAttribute('aria-current')};
 addEventListener('scroll',mirarScroll,{passive:true});mirarScroll();
 
@@ -577,7 +569,7 @@ const resumen=()=>{const d=datos(),b=respuestas();
 const pintar=(foco=true)=>{const p=PASOS[paso];
   $('b-pasos').innerHTML=PASOS.map((x,i)=>`<li><button type="button" data-ir="${i}"${i===paso?' aria-current="step"':''}>${esc(x.n)}</button></li>`).join('');
   $('b-cuenta').textContent=`Paso ${paso+1} de ${PASOS.length}`;$('b-barra').style.width=(paso+1)/PASOS.length*100+'%';
-  $('b-titulo').textContent=p.n;$('b-intro').textContent=p.fin?'Revisa tus respuestas. Al enviarlo se abre WhatsApp con el briefing escrito para Sara.':p.i||'Todas las preguntas de este paso son opcionales.';
+  $('b-titulo').textContent=p.n;$('b-intro').textContent=p.fin?'Revisa tus respuestas. Al enviarlo se abre WhatsApp con la solicitud escrita para Sara.':p.i||'Todas las preguntas de este paso son opcionales.';
   $('b-campos').innerHTML=p.fin?resumen():visibles(p).map(campo).join('');
   $('b-aviso').textContent='';$('b-atras').hidden=!paso;$('b-sigue').hidden=!!p.fin;$('b-enviar').hidden=!p.fin;$('b-listo').hidden=true;
   if(p.fin)$('b-enviar').href='https://wa.me/573192485738?text='+encodeURIComponent(window.Briefing.mensaje(datos(),respuestas()));
@@ -597,10 +589,10 @@ $('b-enviar').onclick=e=>{if(!exigir()){e.preventDefault();return}
   $('b-aviso').textContent='';const d=datos(),b=respuestas();ultimo=window.Briefing.mensaje(d,b);$('b-listo').hidden=false;
   if(enviado===ultimo)return;enviado=ultimo;
   const dice=t=>{$('b-recibido').textContent=t},p=window.Sitio.enviar({...d,briefing:b});
-  dice(p?'Enviando tu briefing…':'Tu briefing quedó escrito en WhatsApp. Envíalo desde allí para que Sara lo reciba.');
-  p?.then(()=>dice('Sara ya recibió tu briefing. También quedó escrito en WhatsApp para seguir la conversación.'),()=>{enviado='';dice('No pudimos registrarlo. Envíalo por WhatsApp para que Sara lo reciba.')});
+  dice(p?'Enviando tu solicitud…':'Tu solicitud quedó escrita en WhatsApp. Envíala desde allí para que Sara la reciba.');
+  p?.then(()=>dice('Sara ya recibió tu solicitud. También quedó escrita en WhatsApp para seguir la conversación.'),()=>{enviado='';dice('No pudimos registrarlo. Envíalo por WhatsApp para que Sara lo reciba.')});
   $('b-listo').scrollIntoView({block:'nearest'})};
-$('b-copiar').onclick=async()=>{try{await navigator.clipboard.writeText(ultimo);$('b-copiar').textContent='Briefing copiado'}catch{$('b-copiar').textContent='No se pudo copiar'}};
+$('b-copiar').onclick=async()=>{try{await navigator.clipboard.writeText(ultimo);$('b-copiar').textContent='Solicitud copiada'}catch{$('b-copiar').textContent='No se pudo copiar'}};
 $('b-borrar').onclick=()=>{const b=$('b-borrar');if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Toca otra vez para borrar';return}delete b.dataset.ok;b.textContent='Empezar de nuevo';r={};paso=0;enviado='';try{localStorage.removeItem(CL)}catch{}pintar()};
 const abrir=serv=>{if(D.open)return;for(const d of document.querySelectorAll('dialog[open]'))d.close();const s=$('servicio').value;if(serv)r.servicio=serv;else if(s&&!r.servicio)r.servicio=s;pintar(false);D.showModal();$('b-titulo').focus()};
 $('b-x').onclick=()=>D.close();D.addEventListener('close',()=>{if(location.hash==='#briefing')location.hash='#inicio'});

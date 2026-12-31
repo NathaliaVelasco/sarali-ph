@@ -286,6 +286,9 @@ a{color:inherit}
 .motivos.band{padding-block:46px}
 .motivos img{height:150px;width:auto;margin:0 auto 18px}
 .motivos div{text-align:center}
+.ico{position:relative;display:block;width:fit-content;margin:0 auto 18px}
+.motivos .ico img{margin:0}
+.ico img+img{position:absolute;inset:0}
 .motivos h2{font-size:21px;font-style:normal;line-height:1.25}
 .motivos p{font-size:15px;margin-top:6px}
 
@@ -318,9 +321,19 @@ a{color:inherit}
 .paso output{width:20px;text-align:center;font-weight:600}
 .paso.hay{background:var(--uchuva)}
 
+/* Gotas de mantequilla en los costados */
+.con-gotas{position:relative}
+.gotas{--m:max(5vw,20px,calc((100vw - 1240px)/2));--g:min(calc(var(--m) - 6px),170px);position:absolute;inset:0;overflow:hidden;pointer-events:none;container-type:size}
+.gotas>div{position:absolute;top:0;bottom:0;left:0;width:var(--g)}
+.gotas>div+div{left:auto;right:0;scale:-1 1}
+.gotas svg{display:block;position:absolute;overflow:visible}
+.gotas .charco{top:0;left:0;width:100%;transform-origin:50% 0}
+.gota{top:0;left:var(--x);width:calc(var(--g)*var(--t));translate:-50% var(--y)}
+.con-gotas>:not(.gotas){position:relative}
+
 /* Pedido */
 .pedido{background:var(--barro);color:#fff}
-.pedido>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px clamp(32px,6vw,90px);align-items:start}
+.pedido>div:not(.gotas){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px clamp(32px,6vw,90px);align-items:start}
 .pedido h2{margin-bottom:22px}
 #lista{list-style:none;margin:0;padding:0}
 #lista li,.suma{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid #ffffff4d}
@@ -342,7 +355,8 @@ fieldset{border:0;margin:20px 0;padding:0;display:grid;grid-template-columns:rep
 
 /* Origen */
 .autora{--fondo:#863e32;background:var(--fondo);color:#fff;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;overflow:hidden}
-.autora img{display:block;width:100%;height:clamp(460px,54vw,760px);object-fit:cover;object-position:50% 0;-webkit-mask-image:linear-gradient(90deg,#000 78%,#0000);mask-image:linear-gradient(90deg,#000 78%,#0000)}
+.autora picture{display:block}
+.autora img{display:block;width:100%;height:clamp(460px,54vw,760px);object-fit:cover;object-position:50% 0}
 .sara{padding:40px clamp(20px,6vw,90px) 40px clamp(12px,3vw,48px);max-width:560px}
 .sara p{margin:18px 0 28px;font-size:18px}
 
@@ -365,7 +379,7 @@ fieldset{border:0;margin:20px 0;padding:0;display:grid;grid-template-columns:rep
 @keyframes entra{to{opacity:1;transform:none}}
 @keyframes flota{from{translate:-7px 0}to{translate:7px -7px}}
 
-.dudas>div{columns:2;column-gap:clamp(32px,6vw,90px);margin-top:34px}
+.dudas>div:not(.gotas){columns:2;column-gap:clamp(32px,6vw,90px);margin-top:34px}
 .dudas article{break-inside:avoid;padding-bottom:28px}
 .dudas h3{color:var(--barro)}
 .dudas p{margin-top:8px}
@@ -388,10 +402,10 @@ footer img{width:150px}
  .lema p{margin:14px 0 20px;font-size:16px}
  .hero .btn{min-height:50px;padding-inline:30px}
  .autora{grid-template-columns:minmax(0,1fr)}
- .autora img{height:auto;aspect-ratio:1/1.08;-webkit-mask-image:linear-gradient(#000 80%,#0000);mask-image:linear-gradient(#000 80%,#0000)}
+ .autora img{height:auto;aspect-ratio:1/1.08}
  .sara{padding:8px 20px 56px;max-width:none}
- .pedido>div{grid-template-columns:minmax(0,1fr)}
- .voces ul,.dudas>div{columns:1}
+ .pedido>div:not(.gotas){grid-template-columns:minmax(0,1fr)}
+ .voces ul,.dudas>div:not(.gotas){columns:1}
 }
 @media(min-width:561px) and (max-width:760px){.hero{aspect-ratio:9/16}}
 @media(max-width:620px){
@@ -402,9 +416,26 @@ footer img{width:150px}
  .flecha{display:none}
  .menu .txt{padding:16px 12px 16px 14px}
  .cab{margin-bottom:32px}
- .motivos{gap:26px 20px}.motivos img{height:112px;margin-bottom:14px}.motivos h2{font-size:18px}.motivos p{font-size:14px}
+ .gotas{--g:46px}.gota{left:10px;width:13px}.gota~.gota{display:none}
+ .motivos{gap:26px 20px}.motivos img{height:112px}.ico{margin-bottom:14px}.motivos h2{font-size:18px}.motivos p{font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:no-preference){
+ .mece img{transform-origin:50% 95%;animation:mece 3.4s ease-in-out infinite alternate}
+ .agita img{transform-origin:50% 95%;animation:agita 4.2s ease-in-out infinite}
+ .vapor{transform-origin:50% 40%;animation:vapor 2.4s ease-in-out infinite alternate}
+ .camion{animation:camion 3.6s ease-in-out infinite}
+ .pin{animation:pin 1.8s ease-in-out infinite alternate}
+ .charco{animation:derrite 4.5s ease-in-out infinite alternate}
+ .gota{animation:gotea var(--d) linear var(--r) infinite both}
+}
+@keyframes mece{from{transform:rotate(-4deg)}to{transform:rotate(4deg) scale(1.03)}}
+@keyframes agita{0%,55%,100%{transform:none}62%,78%{transform:rotate(-5deg)}70%,86%{transform:rotate(5deg)}94%{transform:rotate(-2deg)}}
+@keyframes vapor{from{transform:skewX(-7deg) scaleY(.88)}to{transform:skewX(7deg) scaleY(1.04)}}
+@keyframes camion{0%,100%{transform:translateX(-5%)}45%,60%{transform:none}50%{transform:translateY(-1%)}}
+@keyframes pin{from{transform:none}to{transform:translateY(-6%)}}
+@keyframes derrite{from{transform:scaleY(.86)}to{transform:scaleY(1.08)}}
+@keyframes gotea{0%{translate:-50% var(--o);scale:0;animation-timing-function:ease-out}22%{translate:-50% calc(var(--o) + 6px);scale:1;animation-timing-function:cubic-bezier(.5,0,.9,.7)}92%,100%{translate:-50% 102cqh;scale:.9 1.1}}
 @media(min-width:761px) and (max-width:1100px){.lema{padding-block:20px 36px}.lema p{font-size:16px;margin:14px 0 20px}.hero .btn{min-height:50px}.hero nav img{width:140px}}
 </style>
 </head>
@@ -424,13 +455,14 @@ footer img{width:150px}
 
 <main>
 <section class="motivos band" aria-label="Por qué elegir Sana Cuchara">
-  <div><img src="fotos/icono-fruta.webp" alt="" height="300"><h2>La fruta manda</h2><p>El dulce de la panela acompaña y el ácido de la fruta se siente.</p></div>
-  <div><img src="fotos/icono-frasco.webp" alt="" height="300"><h2>Ingredientes que reconoces</h2><p>Fruta, panela, maní tostado, almendras, avena y semillas.</p></div>
-  <div><img src="fotos/icono-olla.webp" alt="" height="300"><h2>Recién elaborado</h2><p>Sara lo prepara a mano en su cocina de Medellín.</p></div>
-  <div><img src="fotos/icono-envio.webp" alt="" height="300"><h2>Llega a tu casa</h2><p>Al día siguiente en Medellín y con envío a ciudades principales.</p></div>
+  <div><span class="ico mece"><img src="fotos/icono-fruta.webp" alt="" height="300"></span><h2>La fruta manda</h2><p>El dulce de la panela acompaña y el ácido de la fruta se siente.</p></div>
+  <div><span class="ico agita"><img src="fotos/icono-frasco.webp" alt="" height="300"></span><h2>Ingredientes que reconoces</h2><p>Fruta, panela, maní tostado, almendras, avena y semillas.</p></div>
+  <div><span class="ico olla"><img src="fotos/icono-olla-base.webp" alt="" height="300"><img class="vapor" src="fotos/icono-olla-vapor.webp" alt=""></span><h2>Recién elaborado</h2><p>Sara lo prepara a mano en su cocina de Medellín.</p></div>
+  <div><span class="ico envio"><img src="fotos/icono-envio-base.webp" alt="" height="300"><img class="camion" src="fotos/icono-envio-camion.webp" alt=""><img class="pin" src="fotos/icono-envio-pin.webp" alt=""></span><h2>Llega a tu casa</h2><p>Al día siguiente en Medellín y con envío a ciudades principales.</p></div>
 </section>
 
-<section class="band" id="menu">
+<section class="con-gotas band" id="menu">
+  <div class="gotas" aria-hidden="true"><div><svg class="charco" viewBox="0 0 100 124"><path fill="#f2bf45" d="M0 0H100C97 9 90 10 87 18c-2 7 0 17-5 17s-4-9-7-14c-4-6-10-3-11 6-2 13 1 36-7 36s-5-22-8-32c-3-8-11-7-13 2-3 16 1 62-9 62S20 58 17 47C14 38 5 41 0 50Z"/><path fill="#fdeab0" d="M24 62c0 9 0 19 2 25-4-3-5-16-4-25ZM54 40c0 6 0 12 1 16-3-2-4-10-3-16Z"/></svg><svg class="gota" viewBox="0 0 40 56" style="--x:27%;--t:0.2;--o:calc(var(--g)*0.8);--d:7s;--r:-1s;--y:34cqh"><path fill="#f2bf45" d="M20 0C22 17 36 25 36 39a16 16 0 0 1-32 0C4 25 18 17 20 0Z"/><path fill="#fdeab0" d="M11 36c0 7 3 10 7 11-7 1-11-4-11-10 0-3 2-7 4-9Z"/></svg><svg class="gota" viewBox="0 0 40 56" style="--x:57%;--t:0.15;--o:calc(var(--g)*0.5);--d:9s;--r:-5s;--y:62cqh"><path fill="#f2bf45" d="M20 0C22 17 36 25 36 39a16 16 0 0 1-32 0C4 25 18 17 20 0Z"/><path fill="#fdeab0" d="M11 36c0 7 3 10 7 11-7 1-11-4-11-10 0-3 2-7 4-9Z"/></svg><svg class="gota" viewBox="0 0 40 56" style="--x:82%;--t:0.12;--o:calc(var(--g)*0.25);--d:8s;--r:-3.2s;--y:82cqh"><path fill="#f2bf45" d="M20 0C22 17 36 25 36 39a16 16 0 0 1-32 0C4 25 18 17 20 0Z"/><path fill="#fdeab0" d="M11 36c0 7 3 10 7 11-7 1-11-4-11-10 0-3 2-7 4-9Z"/></svg></div><div><svg class="charco" viewBox="0 0 100 124"><path fill="#f2bf45" d="M0 0H100C97 9 90 10 87 18c-2 7 0 17-5 17s-4-9-7-14c-4-6-10-3-11 6-2 13 1 36-7 36s-5-22-8-32c-3-8-11-7-13 2-3 16 1 62-9 62S20 58 17 47C14 38 5 41 0 50Z"/><path fill="#fdeab0" d="M24 62c0 9 0 19 2 25-4-3-5-16-4-25ZM54 40c0 6 0 12 1 16-3-2-4-10-3-16Z"/></svg><svg class="gota" viewBox="0 0 40 56" style="--x:27%;--t:0.2;--o:calc(var(--g)*0.8);--d:8s;--r:-4.5s;--y:48cqh"><path fill="#f2bf45" d="M20 0C22 17 36 25 36 39a16 16 0 0 1-32 0C4 25 18 17 20 0Z"/><path fill="#fdeab0" d="M11 36c0 7 3 10 7 11-7 1-11-4-11-10 0-3 2-7 4-9Z"/></svg><svg class="gota" viewBox="0 0 40 56" style="--x:57%;--t:0.15;--o:calc(var(--g)*0.5);--d:7.5s;--r:-2s;--y:22cqh"><path fill="#f2bf45" d="M20 0C22 17 36 25 36 39a16 16 0 0 1-32 0C4 25 18 17 20 0Z"/><path fill="#fdeab0" d="M11 36c0 7 3 10 7 11-7 1-11-4-11-10 0-3 2-7 4-9Z"/></svg><svg class="gota" viewBox="0 0 40 56" style="--x:82%;--t:0.12;--o:calc(var(--g)*0.25);--d:9.5s;--r:-7s;--y:74cqh"><path fill="#f2bf45" d="M20 0C22 17 36 25 36 39a16 16 0 0 1-32 0C4 25 18 17 20 0Z"/><path fill="#fdeab0" d="M11 36c0 7 3 10 7 11-7 1-11-4-11-10 0-3 2-7 4-9Z"/></svg></div></div>
   <div class="cab"><h2>Menú y precios</h2><p>Elige cuántos frascos quieres y arma tu pedido. Sara te confirma disponibilidad y precio final cuando le escribes.</p></div>
   <div class="menu" id="productos">
     <article><div class="plato"><div class="tira" tabindex="0" role="group" aria-label="Fotos de Mermelada de frutos rojos"><img src="fotos/p-rojos-1.jpg" alt="Mermelada de frutos rojos en frasco con cuchara de madera" width="900" height="804" loading="lazy"><img src="fotos/p-rojos-2.jpg" alt="Mermelada de frutos rojos servida en cucharas de madera" width="900" height="804" loading="lazy"><img src="fotos/p-rojos-3.jpg" alt="Mermelada de frutos rojos cocinándose en la olla" width="900" height="804" loading="lazy"></div></div><div class="txt"><h3>Mermelada de frutos rojos</h3><p>Mora, fresa, arándanos y canela. Endulzada con panela.</p>
@@ -453,7 +485,8 @@ footer img{width:150px}
   </div>
 </section>
 
-<section class="pedido band" id="pedido">
+<section class="con-gotas pedido band" id="pedido">
+  <div class="gotas" aria-hidden="true"><div><svg class="charco" viewBox="0 0 100 124"><path fill="#f2bf45" d="M0 0H100C97 9 90 10 87 18c-2 7 0 17-5 17s-4-9-7-14c-4-6-10-3-11 6-2 13 1 36-7 36s-5-22-8-32c-3-8-11-7-13 2-3 16 1 62-9 62S20 58 17 47C14 38 5 41 0 50Z"/><path fill="#fdeab0" d="M24 62c0 9 0 19 2 25-4-3-5-16-4-25ZM54 40c0 6 0 12 1 16-3-2-4-10-3-16Z"/></svg><svg class="gota" viewBox="0 0 40 56" style="--x:27%;--t:0.2;--o:calc(var(--g)*0.8);--d:7s;--r:-1s;--y:34cqh"><path fill="#f2bf45" d="M20 0C22 17 36 25 36 39a16 16 0 0 1-32 0C4 25 18 17 20 0Z"/><path fill="#fdeab0" d="M11 36c0 7 3 10 7 11-7 1-11-4-11-10 0-3 2-7 4-9Z"/></svg><svg class="gota" viewBox="0 0 40 56" style="--x:57%;--t:0.15;--o:calc(var(--g)*0.5);--d:9s;--r:-5s;--y:62cqh"><path fill="#f2bf45" d="M20 0C22 17 36 25 36 39a16 16 0 0 1-32 0C4 25 18 17 20 0Z"/><path fill="#fdeab0" d="M11 36c0 7 3 10 7 11-7 1-11-4-11-10 0-3 2-7 4-9Z"/></svg><svg class="gota" viewBox="0 0 40 56" style="--x:82%;--t:0.12;--o:calc(var(--g)*0.25);--d:8s;--r:-3.2s;--y:82cqh"><path fill="#f2bf45" d="M20 0C22 17 36 25 36 39a16 16 0 0 1-32 0C4 25 18 17 20 0Z"/><path fill="#fdeab0" d="M11 36c0 7 3 10 7 11-7 1-11-4-11-10 0-3 2-7 4-9Z"/></svg></div><div><svg class="charco" viewBox="0 0 100 124"><path fill="#f2bf45" d="M0 0H100C97 9 90 10 87 18c-2 7 0 17-5 17s-4-9-7-14c-4-6-10-3-11 6-2 13 1 36-7 36s-5-22-8-32c-3-8-11-7-13 2-3 16 1 62-9 62S20 58 17 47C14 38 5 41 0 50Z"/><path fill="#fdeab0" d="M24 62c0 9 0 19 2 25-4-3-5-16-4-25ZM54 40c0 6 0 12 1 16-3-2-4-10-3-16Z"/></svg><svg class="gota" viewBox="0 0 40 56" style="--x:27%;--t:0.2;--o:calc(var(--g)*0.8);--d:8s;--r:-4.5s;--y:48cqh"><path fill="#f2bf45" d="M20 0C22 17 36 25 36 39a16 16 0 0 1-32 0C4 25 18 17 20 0Z"/><path fill="#fdeab0" d="M11 36c0 7 3 10 7 11-7 1-11-4-11-10 0-3 2-7 4-9Z"/></svg><svg class="gota" viewBox="0 0 40 56" style="--x:57%;--t:0.15;--o:calc(var(--g)*0.5);--d:7.5s;--r:-2s;--y:22cqh"><path fill="#f2bf45" d="M20 0C22 17 36 25 36 39a16 16 0 0 1-32 0C4 25 18 17 20 0Z"/><path fill="#fdeab0" d="M11 36c0 7 3 10 7 11-7 1-11-4-11-10 0-3 2-7 4-9Z"/></svg><svg class="gota" viewBox="0 0 40 56" style="--x:82%;--t:0.12;--o:calc(var(--g)*0.25);--d:9.5s;--r:-7s;--y:74cqh"><path fill="#f2bf45" d="M20 0C22 17 36 25 36 39a16 16 0 0 1-32 0C4 25 18 17 20 0Z"/><path fill="#fdeab0" d="M11 36c0 7 3 10 7 11-7 1-11-4-11-10 0-3 2-7 4-9Z"/></svg></div></div>
   <div>
     <div>
       <h2>Tu pedido</h2>
@@ -494,7 +527,8 @@ footer img{width:150px}
   </ul>
 </section>
 
-<section class="dudas band" id="preguntas">
+<section class="con-gotas dudas band" id="preguntas">
+  <div class="gotas" aria-hidden="true"><div><svg class="charco" viewBox="0 0 100 124"><path fill="#f2bf45" d="M0 0H100C97 9 90 10 87 18c-2 7 0 17-5 17s-4-9-7-14c-4-6-10-3-11 6-2 13 1 36-7 36s-5-22-8-32c-3-8-11-7-13 2-3 16 1 62-9 62S20 58 17 47C14 38 5 41 0 50Z"/><path fill="#fdeab0" d="M24 62c0 9 0 19 2 25-4-3-5-16-4-25ZM54 40c0 6 0 12 1 16-3-2-4-10-3-16Z"/></svg><svg class="gota" viewBox="0 0 40 56" style="--x:27%;--t:0.2;--o:calc(var(--g)*0.8);--d:7s;--r:-1s;--y:34cqh"><path fill="#f2bf45" d="M20 0C22 17 36 25 36 39a16 16 0 0 1-32 0C4 25 18 17 20 0Z"/><path fill="#fdeab0" d="M11 36c0 7 3 10 7 11-7 1-11-4-11-10 0-3 2-7 4-9Z"/></svg><svg class="gota" viewBox="0 0 40 56" style="--x:57%;--t:0.15;--o:calc(var(--g)*0.5);--d:9s;--r:-5s;--y:62cqh"><path fill="#f2bf45" d="M20 0C22 17 36 25 36 39a16 16 0 0 1-32 0C4 25 18 17 20 0Z"/><path fill="#fdeab0" d="M11 36c0 7 3 10 7 11-7 1-11-4-11-10 0-3 2-7 4-9Z"/></svg><svg class="gota" viewBox="0 0 40 56" style="--x:82%;--t:0.12;--o:calc(var(--g)*0.25);--d:8s;--r:-3.2s;--y:82cqh"><path fill="#f2bf45" d="M20 0C22 17 36 25 36 39a16 16 0 0 1-32 0C4 25 18 17 20 0Z"/><path fill="#fdeab0" d="M11 36c0 7 3 10 7 11-7 1-11-4-11-10 0-3 2-7 4-9Z"/></svg></div><div><svg class="charco" viewBox="0 0 100 124"><path fill="#f2bf45" d="M0 0H100C97 9 90 10 87 18c-2 7 0 17-5 17s-4-9-7-14c-4-6-10-3-11 6-2 13 1 36-7 36s-5-22-8-32c-3-8-11-7-13 2-3 16 1 62-9 62S20 58 17 47C14 38 5 41 0 50Z"/><path fill="#fdeab0" d="M24 62c0 9 0 19 2 25-4-3-5-16-4-25ZM54 40c0 6 0 12 1 16-3-2-4-10-3-16Z"/></svg><svg class="gota" viewBox="0 0 40 56" style="--x:27%;--t:0.2;--o:calc(var(--g)*0.8);--d:8s;--r:-4.5s;--y:48cqh"><path fill="#f2bf45" d="M20 0C22 17 36 25 36 39a16 16 0 0 1-32 0C4 25 18 17 20 0Z"/><path fill="#fdeab0" d="M11 36c0 7 3 10 7 11-7 1-11-4-11-10 0-3 2-7 4-9Z"/></svg><svg class="gota" viewBox="0 0 40 56" style="--x:57%;--t:0.15;--o:calc(var(--g)*0.5);--d:7.5s;--r:-2s;--y:22cqh"><path fill="#f2bf45" d="M20 0C22 17 36 25 36 39a16 16 0 0 1-32 0C4 25 18 17 20 0Z"/><path fill="#fdeab0" d="M11 36c0 7 3 10 7 11-7 1-11-4-11-10 0-3 2-7 4-9Z"/></svg><svg class="gota" viewBox="0 0 40 56" style="--x:82%;--t:0.12;--o:calc(var(--g)*0.25);--d:9.5s;--r:-7s;--y:74cqh"><path fill="#f2bf45" d="M20 0C22 17 36 25 36 39a16 16 0 0 1-32 0C4 25 18 17 20 0Z"/><path fill="#fdeab0" d="M11 36c0 7 3 10 7 11-7 1-11-4-11-10 0-3 2-7 4-9Z"/></svg></div></div>
   <h2>Preguntas antes de pedir</h2>
   <div>
     <article><h3>¿Las mermeladas tienen azúcar?</h3><p>Están endulzadas con panela. Si necesitas un producto sin azúcar añadido, la crema de maní no lleva.</p></article>
@@ -508,7 +542,7 @@ footer img{width:150px}
   </div>
 </section>
 <section class="autora" id="origen">
-  <img src="fotos/sara.jpg" alt="Retrato de Sara Patiño, creadora de Sana Cuchara" width="1088" height="1257" loading="lazy">
+  <picture><source media="(max-width:760px)" srcset="fotos/sara-retrato-movil.jpg" width="900" height="972"><img src="fotos/sara-retrato.jpg" alt="Retrato de Sara Patiño, creadora de Sana Cuchara" width="1088" height="1257"></picture>
   <div class="sara">
     <h2>Hola, soy Sara</h2>
     <p>Soy la persona encargada de elaborar los productos. Sana Cuchara nace desde la experiencia personal.</p>

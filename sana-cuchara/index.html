@@ -361,6 +361,12 @@ fieldset{border:0;margin:20px 0;padding:0;display:grid;grid-template-columns:rep
 .casilla input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--uchuva)}
 .pedido [aria-invalid=true]{outline:3px solid var(--uchuva);outline-offset:2px}
 .par{align-items:end}
+.pedido .pagos label:has(:checked){background:var(--hondo);color:#fff;box-shadow:inset 0 0 0 3px var(--uchuva)}
+.pedido .pagos b{display:flex;align-items:center;gap:10px;min-height:34px;margin-bottom:4px}
+.pedido .pagos input{accent-color:var(--uchuva);flex:none;margin:0}
+.pagos img{width:auto;height:30px}.pagos img[alt="Bre-B"]{height:21px}
+.sellos{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px}
+footer .sellos img{width:auto;height:28px}footer .sellos img+img{height:20px}
 .acc{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
 .acc .btn{flex:1 1 240px}
 .acc .btn+.btn{background:none;color:#fff;box-shadow:inset 0 0 0 2px #fff;flex:0 1 auto}
@@ -418,7 +424,7 @@ fieldset{border:0;margin:20px 0;padding:0;display:grid;grid-template-columns:rep
 .dudas h3{color:var(--barro)}
 .dudas p{margin-top:8px}
 
-footer{background:var(--hondo);color:#fff;display:flex;flex-wrap:wrap;gap:24px 48px;align-items:center;justify-content:space-between}
+footer{background:var(--hondo);color:#fff;display:flex;flex-wrap:wrap;gap:24px 32px;align-items:center;justify-content:space-between}
 footer.band{padding-block:44px 100px}
 footer img{width:150px}
 .barra{position:fixed;left:50%;bottom:18px;transform:translate(-50%,0);z-index:5;background:var(--tinta);color:#fff;box-shadow:0 8px 24px #0005;white-space:nowrap}
@@ -547,10 +553,10 @@ footer img{width:150px}
         <label><b><input type="radio" name="lugar" id="medellin" value="m" checked>Medellín</b>Llega al día siguiente. Pagas el domicilio según la tarifa de la app, desde el centro.</label>
         <label><b><input type="radio" name="lugar" id="otra" value="n">Otra ciudad</b>Ciudades principales, $18.300. La transportadora puede cambiar la tarifa.</label>
       </fieldset>
-      <fieldset>
+      <fieldset class="pagos">
         <legend>¿Cómo quieres pagar?</legend>
-        <label><b><input type="radio" name="pago" value="Nequi" checked>Nequi</b>Desde tu cuenta Nequi.</label>
-        <label><b><input type="radio" name="pago" value="Bre-B">Bre-B</b>Con llave, desde la app de tu banco.</label>
+        <label><b><input type="radio" name="pago" value="Nequi" checked><img src="fotos/pago-nequi.png" alt="Nequi" width="567" height="132"></b>Desde tu cuenta Nequi.</label>
+        <label><b><input type="radio" name="pago" value="Bre-B"><img src="fotos/pago-breb.png" alt="Bre-B" width="465" height="132"></b>Con llave, desde la app de tu banco.</label>
       </fieldset>
       <p class="nota" style="margin:-8px 0 18px">Sara te envía los datos para pagar cuando confirma tu pedido.</p>
       <div id="recibe"><label for="hora">¿Cuándo puedes recibirlo?</label>
@@ -658,7 +664,7 @@ footer img{width:150px}
 <footer class="band">
   <img src="fotos/logo.png" alt="Sana Cuchara" width="1006" height="418">
   <p>Cocina rebelde y artesanal desde el centro de Medellín, Colombia.</p>
-  <p>Pagos con Nequi y Bre-B</p>
+  <p class="sellos">Pagos con <img src="fotos/pago-nequi.png" alt="Nequi" width="567" height="132"> <img src="fotos/pago-breb.png" alt="Bre-B" width="465" height="132"></p>
   <a href="https://www.instagram.com/sana.cuchara.rebelde" target="_blank" rel="noopener">@sana.cuchara.rebelde</a>
 </footer>
 <a class="btn barra" id="barra" href="#pedido" hidden></a>

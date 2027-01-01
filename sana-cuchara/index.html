@@ -321,14 +321,12 @@ a{color:inherit}
 .paso output{width:20px;text-align:center;font-weight:600}
 .paso.hay{background:var(--uchuva)}
 
-/* Gotas de mantequilla en los costados */
+/* Íconos que bajan despacio detrás del contenido */
 .con-gotas{position:relative}
-.gotas{--m:max(5vw,20px,calc((100vw - 1240px)/2));--g:min(calc(var(--m) - 6px),170px);position:absolute;inset:0;overflow:hidden;pointer-events:none;container-type:size}
-.gotas>div{position:absolute;top:0;bottom:0;left:0;width:var(--g)}
-.gotas>div+div{left:auto;right:0;scale:-1 1}
-.gotas svg{display:block;position:absolute;overflow:visible}
-.gotas .charco{top:0;left:0;width:100%;transform-origin:50% 0}
-.gota{top:0;left:var(--x);width:calc(var(--g)*var(--t));translate:-50% var(--y)}
+.gotas{--l:960px;position:absolute;inset:0;overflow:hidden;pointer-events:none;opacity:.17}
+.gotas i{position:absolute;inset:calc(-1*var(--l)) 0 0;background:url(fotos/lluvia-1.webp) 50% 0/var(--l)}
+.gotas i+i{background-image:url(fotos/lluvia-2.webp)}
+.pedido .gotas i{filter:brightness(0) invert(1)}
 .con-gotas>:not(.gotas){position:relative}
 
 /* Pedido */
@@ -459,7 +457,7 @@ footer img{width:150px}
  .par.tres{grid-template-columns:repeat(2,minmax(0,1fr))}.par.tres>:last-child{grid-column:1/-1}
  .menu .txt{padding:16px 12px 16px 14px}
  .cab{margin-bottom:32px}
- .gotas{--g:46px}.gota{left:10px;width:13px}.gota~.gota{display:none}
+ .gotas{--l:600px;opacity:.14}
  .motivos{gap:26px 20px}.motivos img{height:112px}.ico{margin-bottom:14px}.motivos h2{font-size:18px}.motivos p{font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -469,16 +467,15 @@ footer img{width:150px}
  .vapor{transform-origin:50% 40%;animation:vapor 2.4s ease-in-out infinite alternate}
  .camion{animation:camion 3.6s ease-in-out infinite}
  .pin{animation:pin 1.8s ease-in-out infinite alternate}
- .charco{animation:derrite 4.5s ease-in-out infinite alternate}
- .gota{animation:gotea var(--d) linear var(--r) infinite both}
+ .gotas i{animation:baja 48s linear infinite}
+ .gotas i+i{animation-duration:72s}
 }
 @keyframes mece{from{transform:rotate(-4deg)}to{transform:rotate(4deg) scale(1.03)}}
 @keyframes agita{0%,55%,100%{transform:none}62%,78%{transform:rotate(-5deg)}70%,86%{transform:rotate(5deg)}94%{transform:rotate(-2deg)}}
 @keyframes vapor{from{transform:skewX(-7deg) scaleY(.88)}to{transform:skewX(7deg) scaleY(1.04)}}
 @keyframes camion{0%,100%{transform:translateX(-5%)}45%,60%{transform:none}50%{transform:translateY(-1%)}}
 @keyframes pin{from{transform:none}to{transform:translateY(-6%)}}
-@keyframes derrite{from{transform:scaleY(.86)}to{transform:scaleY(1.08)}}
-@keyframes gotea{0%{translate:-50% var(--o);scale:0;animation-timing-function:ease-out}22%{translate:-50% calc(var(--o) + 6px);scale:1;animation-timing-function:cubic-bezier(.5,0,.9,.7)}92%,100%{translate:-50% 102cqh;scale:.9 1.1}}
+@keyframes baja{to{transform:translateY(var(--l))}}
 @media(min-width:761px) and (max-width:1100px){.lema{padding-block:20px 36px}.lema p{font-size:16px;margin:14px 0 20px}.hero .btn{min-height:50px}.hero nav img{width:140px}}
 </style>
 </head>
@@ -505,7 +502,7 @@ footer img{width:150px}
 </section>
 
 <section class="con-gotas band" id="menu">
-  <div class="gotas" aria-hidden="true"><div><svg class="charco" viewBox="0 0 100 124"><path fill="#f2bf45" d="M0 0H100C97 9 90 10 87 18c-2 7 0 17-5 17s-4-9-7-14c-4-6-10-3-11 6-2 13 1 36-7 36s-5-22-8-32c-3-8-11-7-13 2-3 16 1 62-9 62S20 58 17 47C14 38 5 41 0 50Z"/><path fill="#fdeab0" d="M24 62c0 9 0 19 2 25-4-3-5-16-4-25ZM54 40c0 6 0 12 1 16-3-2-4-10-3-16Z"/></svg><svg class="gota" viewBox="0 0 40 56" style="--x:27%;--t:0.2;--o:calc(var(--g)*0.8);--d:7s;--r:-1s;--y:34cqh"><path fill="#f2bf45" d="M20 0C22 17 36 25 36 39a16 16 0 0 1-32 0C4 25 18 17 20 0Z"/><path fill="#fdeab0" d="M11 36c0 7 3 10 7 11-7 1-11-4-11-10 0-3 2-7 4-9Z"/></svg><svg class="gota" viewBox="0 0 40 56" style="--x:57%;--t:0.15;--o:calc(var(--g)*0.5);--d:9s;--r:-5s;--y:62cqh"><path fill="#f2bf45" d="M20 0C22 17 36 25 36 39a16 16 0 0 1-32 0C4 25 18 17 20 0Z"/><path fill="#fdeab0" d="M11 36c0 7 3 10 7 11-7 1-11-4-11-10 0-3 2-7 4-9Z"/></svg><svg class="gota" viewBox="0 0 40 56" style="--x:82%;--t:0.12;--o:calc(var(--g)*0.25);--d:8s;--r:-3.2s;--y:82cqh"><path fill="#f2bf45" d="M20 0C22 17 36 25 36 39a16 16 0 0 1-32 0C4 25 18 17 20 0Z"/><path fill="#fdeab0" d="M11 36c0 7 3 10 7 11-7 1-11-4-11-10 0-3 2-7 4-9Z"/></svg></div><div><svg class="charco" viewBox="0 0 100 124"><path fill="#f2bf45" d="M0 0H100C97 9 90 10 87 18c-2 7 0 17-5 17s-4-9-7-14c-4-6-10-3-11 6-2 13 1 36-7 36s-5-22-8-32c-3-8-11-7-13 2-3 16 1 62-9 62S20 58 17 47C14 38 5 41 0 50Z"/><path fill="#fdeab0" d="M24 62c0 9 0 19 2 25-4-3-5-16-4-25ZM54 40c0 6 0 12 1 16-3-2-4-10-3-16Z"/></svg><svg class="gota" viewBox="0 0 40 56" style="--x:27%;--t:0.2;--o:calc(var(--g)*0.8);--d:8s;--r:-4.5s;--y:48cqh"><path fill="#f2bf45" d="M20 0C22 17 36 25 36 39a16 16 0 0 1-32 0C4 25 18 17 20 0Z"/><path fill="#fdeab0" d="M11 36c0 7 3 10 7 11-7 1-11-4-11-10 0-3 2-7 4-9Z"/></svg><svg class="gota" viewBox="0 0 40 56" style="--x:57%;--t:0.15;--o:calc(var(--g)*0.5);--d:7.5s;--r:-2s;--y:22cqh"><path fill="#f2bf45" d="M20 0C22 17 36 25 36 39a16 16 0 0 1-32 0C4 25 18 17 20 0Z"/><path fill="#fdeab0" d="M11 36c0 7 3 10 7 11-7 1-11-4-11-10 0-3 2-7 4-9Z"/></svg><svg class="gota" viewBox="0 0 40 56" style="--x:82%;--t:0.12;--o:calc(var(--g)*0.25);--d:9.5s;--r:-7s;--y:74cqh"><path fill="#f2bf45" d="M20 0C22 17 36 25 36 39a16 16 0 0 1-32 0C4 25 18 17 20 0Z"/><path fill="#fdeab0" d="M11 36c0 7 3 10 7 11-7 1-11-4-11-10 0-3 2-7 4-9Z"/></svg></div></div>
+  <div class="gotas" aria-hidden="true"><i></i><i></i></div>
   <div class="cab"><h2>Menú y precios</h2><p>Elige cuántos frascos quieres y arma tu pedido. Sara te confirma disponibilidad y precio final cuando le escribes.</p></div>
   <div class="menu" id="productos">
     <article><div class="plato"><div class="tira" tabindex="0" role="group" aria-label="Fotos de Mermelada de frutos rojos"><img src="fotos/p-rojos-1.jpg" alt="Mermelada de frutos rojos en frasco con cuchara de madera" width="900" height="804" loading="lazy"><img src="fotos/p-rojos-2.jpg" alt="Mermelada de frutos rojos servida en cucharas de madera" width="900" height="804" loading="lazy"><img src="fotos/p-rojos-4.jpg" alt="Mermelada de frutos rojos cocinándose en la olla" width="900" height="804" loading="lazy"></div></div><div class="txt"><h3>Mermelada de frutos rojos</h3><p>Mora, fresa, arándanos y canela. Endulzada con panela.</p>
@@ -529,7 +526,7 @@ footer img{width:150px}
 </section>
 
 <section class="con-gotas pedido band" id="pedido">
-  <div class="gotas" aria-hidden="true"><div><svg class="charco" viewBox="0 0 100 124"><path fill="#f2bf45" d="M0 0H100C97 9 90 10 87 18c-2 7 0 17-5 17s-4-9-7-14c-4-6-10-3-11 6-2 13 1 36-7 36s-5-22-8-32c-3-8-11-7-13 2-3 16 1 62-9 62S20 58 17 47C14 38 5 41 0 50Z"/><path fill="#fdeab0" d="M24 62c0 9 0 19 2 25-4-3-5-16-4-25ZM54 40c0 6 0 12 1 16-3-2-4-10-3-16Z"/></svg><svg class="gota" viewBox="0 0 40 56" style="--x:27%;--t:0.2;--o:calc(var(--g)*0.8);--d:7s;--r:-1s;--y:34cqh"><path fill="#f2bf45" d="M20 0C22 17 36 25 36 39a16 16 0 0 1-32 0C4 25 18 17 20 0Z"/><path fill="#fdeab0" d="M11 36c0 7 3 10 7 11-7 1-11-4-11-10 0-3 2-7 4-9Z"/></svg><svg class="gota" viewBox="0 0 40 56" style="--x:57%;--t:0.15;--o:calc(var(--g)*0.5);--d:9s;--r:-5s;--y:62cqh"><path fill="#f2bf45" d="M20 0C22 17 36 25 36 39a16 16 0 0 1-32 0C4 25 18 17 20 0Z"/><path fill="#fdeab0" d="M11 36c0 7 3 10 7 11-7 1-11-4-11-10 0-3 2-7 4-9Z"/></svg><svg class="gota" viewBox="0 0 40 56" style="--x:82%;--t:0.12;--o:calc(var(--g)*0.25);--d:8s;--r:-3.2s;--y:82cqh"><path fill="#f2bf45" d="M20 0C22 17 36 25 36 39a16 16 0 0 1-32 0C4 25 18 17 20 0Z"/><path fill="#fdeab0" d="M11 36c0 7 3 10 7 11-7 1-11-4-11-10 0-3 2-7 4-9Z"/></svg></div><div><svg class="charco" viewBox="0 0 100 124"><path fill="#f2bf45" d="M0 0H100C97 9 90 10 87 18c-2 7 0 17-5 17s-4-9-7-14c-4-6-10-3-11 6-2 13 1 36-7 36s-5-22-8-32c-3-8-11-7-13 2-3 16 1 62-9 62S20 58 17 47C14 38 5 41 0 50Z"/><path fill="#fdeab0" d="M24 62c0 9 0 19 2 25-4-3-5-16-4-25ZM54 40c0 6 0 12 1 16-3-2-4-10-3-16Z"/></svg><svg class="gota" viewBox="0 0 40 56" style="--x:27%;--t:0.2;--o:calc(var(--g)*0.8);--d:8s;--r:-4.5s;--y:48cqh"><path fill="#f2bf45" d="M20 0C22 17 36 25 36 39a16 16 0 0 1-32 0C4 25 18 17 20 0Z"/><path fill="#fdeab0" d="M11 36c0 7 3 10 7 11-7 1-11-4-11-10 0-3 2-7 4-9Z"/></svg><svg class="gota" viewBox="0 0 40 56" style="--x:57%;--t:0.15;--o:calc(var(--g)*0.5);--d:7.5s;--r:-2s;--y:22cqh"><path fill="#f2bf45" d="M20 0C22 17 36 25 36 39a16 16 0 0 1-32 0C4 25 18 17 20 0Z"/><path fill="#fdeab0" d="M11 36c0 7 3 10 7 11-7 1-11-4-11-10 0-3 2-7 4-9Z"/></svg><svg class="gota" viewBox="0 0 40 56" style="--x:82%;--t:0.12;--o:calc(var(--g)*0.25);--d:9.5s;--r:-7s;--y:74cqh"><path fill="#f2bf45" d="M20 0C22 17 36 25 36 39a16 16 0 0 1-32 0C4 25 18 17 20 0Z"/><path fill="#fdeab0" d="M11 36c0 7 3 10 7 11-7 1-11-4-11-10 0-3 2-7 4-9Z"/></svg></div></div>
+  <div class="gotas" aria-hidden="true"><i></i><i></i></div>
   <div>
     <div>
       <h2>Tu pedido</h2>
@@ -637,7 +634,7 @@ footer img{width:150px}
 </section>
 
 <section class="con-gotas dudas band" id="preguntas">
-  <div class="gotas" aria-hidden="true"><div><svg class="charco" viewBox="0 0 100 124"><path fill="#f2bf45" d="M0 0H100C97 9 90 10 87 18c-2 7 0 17-5 17s-4-9-7-14c-4-6-10-3-11 6-2 13 1 36-7 36s-5-22-8-32c-3-8-11-7-13 2-3 16 1 62-9 62S20 58 17 47C14 38 5 41 0 50Z"/><path fill="#fdeab0" d="M24 62c0 9 0 19 2 25-4-3-5-16-4-25ZM54 40c0 6 0 12 1 16-3-2-4-10-3-16Z"/></svg><svg class="gota" viewBox="0 0 40 56" style="--x:27%;--t:0.2;--o:calc(var(--g)*0.8);--d:7s;--r:-1s;--y:34cqh"><path fill="#f2bf45" d="M20 0C22 17 36 25 36 39a16 16 0 0 1-32 0C4 25 18 17 20 0Z"/><path fill="#fdeab0" d="M11 36c0 7 3 10 7 11-7 1-11-4-11-10 0-3 2-7 4-9Z"/></svg><svg class="gota" viewBox="0 0 40 56" style="--x:57%;--t:0.15;--o:calc(var(--g)*0.5);--d:9s;--r:-5s;--y:62cqh"><path fill="#f2bf45" d="M20 0C22 17 36 25 36 39a16 16 0 0 1-32 0C4 25 18 17 20 0Z"/><path fill="#fdeab0" d="M11 36c0 7 3 10 7 11-7 1-11-4-11-10 0-3 2-7 4-9Z"/></svg><svg class="gota" viewBox="0 0 40 56" style="--x:82%;--t:0.12;--o:calc(var(--g)*0.25);--d:8s;--r:-3.2s;--y:82cqh"><path fill="#f2bf45" d="M20 0C22 17 36 25 36 39a16 16 0 0 1-32 0C4 25 18 17 20 0Z"/><path fill="#fdeab0" d="M11 36c0 7 3 10 7 11-7 1-11-4-11-10 0-3 2-7 4-9Z"/></svg></div><div><svg class="charco" viewBox="0 0 100 124"><path fill="#f2bf45" d="M0 0H100C97 9 90 10 87 18c-2 7 0 17-5 17s-4-9-7-14c-4-6-10-3-11 6-2 13 1 36-7 36s-5-22-8-32c-3-8-11-7-13 2-3 16 1 62-9 62S20 58 17 47C14 38 5 41 0 50Z"/><path fill="#fdeab0" d="M24 62c0 9 0 19 2 25-4-3-5-16-4-25ZM54 40c0 6 0 12 1 16-3-2-4-10-3-16Z"/></svg><svg class="gota" viewBox="0 0 40 56" style="--x:27%;--t:0.2;--o:calc(var(--g)*0.8);--d:8s;--r:-4.5s;--y:48cqh"><path fill="#f2bf45" d="M20 0C22 17 36 25 36 39a16 16 0 0 1-32 0C4 25 18 17 20 0Z"/><path fill="#fdeab0" d="M11 36c0 7 3 10 7 11-7 1-11-4-11-10 0-3 2-7 4-9Z"/></svg><svg class="gota" viewBox="0 0 40 56" style="--x:57%;--t:0.15;--o:calc(var(--g)*0.5);--d:7.5s;--r:-2s;--y:22cqh"><path fill="#f2bf45" d="M20 0C22 17 36 25 36 39a16 16 0 0 1-32 0C4 25 18 17 20 0Z"/><path fill="#fdeab0" d="M11 36c0 7 3 10 7 11-7 1-11-4-11-10 0-3 2-7 4-9Z"/></svg><svg class="gota" viewBox="0 0 40 56" style="--x:82%;--t:0.12;--o:calc(var(--g)*0.25);--d:9.5s;--r:-7s;--y:74cqh"><path fill="#f2bf45" d="M20 0C22 17 36 25 36 39a16 16 0 0 1-32 0C4 25 18 17 20 0Z"/><path fill="#fdeab0" d="M11 36c0 7 3 10 7 11-7 1-11-4-11-10 0-3 2-7 4-9Z"/></svg></div></div>
+  <div class="gotas" aria-hidden="true"><i></i><i></i></div>
   <h2>Preguntas antes de pedir</h2>
   <div>
     <article><h3>¿Las mermeladas tienen azúcar?</h3><p>Están endulzadas con panela. Si necesitas un producto sin azúcar añadido, la crema de maní no lleva.</p></article>

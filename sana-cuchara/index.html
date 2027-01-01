@@ -350,6 +350,7 @@ a{color:inherit}
 .suma{border:0;font-size:15px}
 .suma.total{font:400 28px "Libre Caslon Text",Georgia,serif;padding-top:4px}
 .nota{font-size:14px;margin-top:10px}
+.pedido .pega{background:#FAF4E6;color:#6B2E23;border-radius:16px;padding:14px 18px;margin:18px 0;font-size:16px;line-height:1.5}.pedido .pega b{color:inherit}
 .pedido label,.pedido legend{font-weight:600;display:block;margin-bottom:6px;padding:0}
 .pedido input[type=text],.pedido textarea{width:100%;min-height:50px;padding:12px 16px;border:0;border-radius:14px;background:#fff;color:var(--tinta);font:16px/1.5 Poppins,system-ui,sans-serif}
 .pedido textarea{resize:vertical;height:215px;field-sizing:content;height:auto;min-height:215px;display:block}
@@ -620,13 +621,13 @@ footer img{width:150px}
         <p>Sara Patiño, de Sana Cuchara Rebelde, guarda tu nombre, celular, dirección, pedidos y lo que elijas contarnos. Los usamos para entregar tus pedidos, reconocerte como cliente y darte obsequios. No los vendemos ni los compartimos, salvo lo necesario para entregarte el pedido. Tu dirección también queda en este dispositivo para no pedírtela otra vez.</p>
         <p>Puedes pedirnos que te los mostremos, los corrijamos o los borremos, y retirar tu autorización, en <a href="https://www.instagram.com/sana.cuchara.rebelde" target="_blank" rel="noopener">@sana.cuchara.rebelde</a>. Si no quedas conforme, puedes acudir a la Superintendencia de Industria y Comercio.</p>
       </details>
-      <p class="pega">Se abre el chat de Instagram. Si tu pedido no aparece escrito, <b>pégalo</b>: ya va copiado.</p>
-      <div class="acc"><a class="btn" id="enviar" target="_blank" rel="noopener">Enviar pedido por Instagram</a></div>
+      <p class="pega"><b>Importante:</b> el botón copia tu pedido y abre Instagram. Allí deja presionado el campo del mensaje, toca <b>Pegar</b> y envíalo.</p>
+      <div class="acc"><a class="btn" id="enviar" target="_blank" rel="noopener">Copiar y enviar por Instagram</a></div>
       <p id="aviso" role="status"></p>
     </form>
     <div id="listo" hidden>
-      <h3 tabindex="-1" id="listoT">Tu pedido está listo</h3>
-      <p id="copiado">Envíalo en el chat de Instagram. Si no aparece escrito, deja presionado el campo del mensaje y toca <b>Pegar</b>.</p>
+      <h3 tabindex="-1" id="listoT">Tu pedido está copiado</h3>
+      <p id="copiado" class="pega"><b>Falta enviarlo.</b> Ya está copiado: en el chat de Instagram deja presionado el campo del mensaje, toca <b>Pegar</b> y envíalo.</p>
       <textarea id="aMano" readonly hidden aria-label="Tu pedido, para copiar"></textarea>
       <p id="comoPagar"></p>
       <p class="nota" id="anotado" role="status"></p>
@@ -734,8 +735,7 @@ footer img{width:150px}
 /* Los productos y precios se editan en el menú (data-precio y texto) y en los datos para buscadores del <head>.
    Lo demás se ajusta aquí: */
 const INSTAGRAM = 'https://ig.me/m/sana.cuchara.rebelde';
-/* ?text= no es oficial: algunas versiones de Instagram escriben el mensaje y otras lo ignoran. Por eso también se copia. */
-const chat = () => INSTAGRAM + '?text=' + encodeURIComponent(texto);
+/* Instagram no escribe el mensaje solo: se copia y el cliente lo pega. */
 /* Dirección del registro en el Drive de Sara (termina en /exec). Vacía: el pedido llega solo por Instagram. */
 const REGISTRO = '';
 /* Número de Nequi y llave de Bre-B. Vacíos: el cliente los pide en el mensaje. */
@@ -805,7 +805,6 @@ const pinta = () => {
     PAGOS[pago] ? `Pago: ${pago}, a ${PAGOS[pago]}. Te envío el comprobante por aquí.` : `Pago: ${pago}. Quedo pendiente de los datos para pagar.`,
     `Celular: ${v('celular')} (${cliente === 'viejo' ? 'ya soy cliente' : 'primera compra'})`,
     ...(datos.alimentacion ? [`Notas o alergias: ${datos.alimentacion}`] : [])].join('\n');
-  $('enviar').href = $('otraVez').href = chat();
   $('barra').textContent = `Ver pedido (${uds})${sub ? ' · ' + pesos(sub) : ''}`;
   barra(uds);
 };
@@ -834,10 +833,10 @@ const copia = t => {
 const copiaYAbre = (e, t, falla) => {
   if (copia(t)) return;
   e.preventDefault();
-  (navigator.clipboard?.writeText(t) ?? Promise.reject()).then(() => { location.href = chat(); }, falla);
+  (navigator.clipboard?.writeText(t) ?? Promise.reject()).then(() => { location.href = INSTAGRAM; }, falla);
 };
 const sinCopia = () => {
-  $('copiado').textContent = 'Tu teléfono no dejó copiar. Copia este texto y pégalo en el chat de Instagram.';
+  $('listoT').textContent = 'Tu pedido está listo'; $('copiado').textContent = 'Tu teléfono no dejó copiar. Copia este texto y pégalo en el chat de Instagram.';
   $('aMano').hidden = false; $('aMano').value = texto; $('otraVez').textContent = 'Abrir Instagram';
 };
 
@@ -910,6 +909,7 @@ $('perfil').addEventListener('submit', async e => {
   $('avisoPerfil').textContent = 'Guardando…';
   $('avisoPerfil').textContent = await anota(p) ? '✓ Listo, gracias. Ya lo tenemos en cuenta.' : 'No hay buena señal. Lo guardamos aquí y lo enviamos en tu próxima visita.';
 });
+$('enviar').href = $('otraVez').href = INSTAGRAM;
 pinta(); reconoce();
 
 /* Fotos de cada producto: deslizar, flechas o puntos */

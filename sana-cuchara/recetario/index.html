@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Recetario rebelde | Sana Cuchara</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Poppins:wght@400;500;600&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;color-scheme:light;min-height:100svh;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);background:#9b4b3e;color:#fff;font:17px/1.55 Poppins,system-ui,sans-serif}
+body>img{width:100%;height:100%;min-height:100svh;object-fit:cover;display:block}
+main{align-self:center;padding:40px clamp(20px,6vw,90px);max-width:620px;width:100%}
+.logo{display:block;width:150px;margin-bottom:clamp(32px,7vh,72px)}.logo img{display:block;width:100%;height:auto}
+h1{font:400 clamp(44px,6vw,76px)/1.02 "Libre Caslon Text",Georgia,serif;margin:0}
+p{margin:18px 0 28px;max-width:36ch}
+label{display:block;font-weight:600;margin-bottom:8px}
+form div{display:flex;flex-wrap:wrap;gap:12px}
+input{flex:1 1 190px;min-width:0;min-height:54px;padding:12px 16px;border:0;border-radius:14px;background:#fff;color:#33170f;font:500 18px/1.4 Poppins,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.06em}
+input::placeholder{color:#7a655c;opacity:1;text-transform:none;letter-spacing:0}
+button{min-height:54px;padding:10px 30px;border:0;border-radius:99px;background:#e8a92f;color:#33170f;font:600 17px Poppins,system-ui,sans-serif;cursor:pointer}
+button:hover{filter:brightness(1.07)}button:disabled{opacity:.7;cursor:progress}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#estado{margin:14px 0 0;min-height:28px;font-weight:500}
+@media(max-width:760px){body{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}body>img{min-height:0;height:36svh}main{align-self:start;padding:28px 20px 48px}.logo{width:120px;margin-bottom:26px}p{margin:14px 0 22px}}
+</style>
+</head>
+<body>
+<img src="../fotos/k-recetario.jpg" alt="" width="1100" height="1019">
+<main>
+  <a class="logo" href="../"><img src="../fotos/logo.png" alt="Volver a Sana Cuchara" width="1006" height="418"></a>
+  <h1>Recetario rebelde</h1>
+  <p>Entra con la clave que te dio Sara y cocina desde aquí, sin descargar nada.</p>
+  <form>
+    <label for="clave">Clave</label>
+    <div><input id="clave" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" placeholder="Escríbela aquí" required><button>Entrar</button></div>
+    <p id="estado" role="status"></p>
+  </form>
+</main>
+<script>
+{
+/* El recetario y el PDF están cifrados: sin la clave no se pueden leer (ver cifrar.py). */
+const limpia = t => t.toUpperCase().replace(/[^A-Z0-9]/g, '');
+const abre = async (archivo, clave) => {
+  const r = await fetch(archivo); if (!r.ok) throw new Error('red');
+  const a = new Uint8Array(await r.arrayBuffer()), n = a[20], fin = 21 + n * 60, S = crypto.subtle;
+  const base = await S.importKey('raw', new TextEncoder().encode(limpia(clave)), 'PBKDF2', false, ['deriveKey']);
+  const k = await S.deriveKey({name: 'PBKDF2', hash: 'SHA-256', salt: a.slice(4, 20), iterations: 600000}, base, {name: 'AES-GCM', length: 256}, false, ['decrypt']);
+  let llave;
+  for (let p = 21; p < fin && !llave; p += 60) { try { llave = await S.decrypt({name: 'AES-GCM', iv: a.slice(p, p + 12)}, k, a.slice(p + 12, p + 60)); } catch {} }
+  if (!llave) return null;
+  return S.decrypt({name: 'AES-GCM', iv: a.slice(fin, fin + 12)}, await S.importKey('raw', llave, 'AES-GCM', false, ['decrypt']), a.slice(fin + 12));
+};
+const FALLA = 'Esa clave no abre el recetario. Revísala o pídesela a Sara.', RED = 'No se pudo abrir. Revisa tu conexión e inténtalo otra vez.';
+const memoria = {get v() { try { return sessionStorage.recetario || ''; } catch { return ''; } }, set v(x) { try { x ? sessionStorage.recetario = x : sessionStorage.removeItem('recetario'); } catch {} }};
+
+/* Dentro del recetario: los botones con data-descargar piden la clave otra vez y bajan el PDF */
+const descarga = () => {
+  const d = document.createElement('dialog'); d.className = 'sc-clave';
+  d.innerHTML = `<style>.sc-clave{border:0;border-radius:24px;padding:30px;width:min(430px,calc(100vw - 32px));background:#faf4e6;color:#33170f;font:16px/1.5 Poppins,system-ui,sans-serif;box-sizing:border-box}.sc-clave::backdrop{background:#33170fb3}.sc-clave *{box-sizing:border-box}.sc-clave h2{font:400 30px/1.15 "Libre Caslon Text",Georgia,serif;margin:0 0 8px;color:inherit}.sc-clave p{margin:0 0 18px;color:inherit}.sc-clave label{display:block;font-weight:600;margin-bottom:6px}.sc-clave input{width:100%;min-height:52px;padding:10px 16px;border:2px solid #9b4b3e;border-radius:14px;background:#fff;color:#33170f;font:500 18px Poppins,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.06em}.sc-clave div{display:flex;gap:10px;margin-top:16px}.sc-clave button{min-height:50px;border-radius:99px;padding:8px 24px;font:600 16px Poppins,system-ui,sans-serif;cursor:pointer;border:2px solid #9b4b3e;background:none;color:#33170f}.sc-clave button.si{flex:1;background:#9b4b3e;color:#fff}.sc-clave button:disabled{opacity:.6;cursor:progress}.sc-clave :focus-visible{outline:3px solid #e8a92f;outline-offset:2px}.sc-clave [role=status]{margin:14px 0 0;min-height:24px;font-weight:500}</style>
+<h2 id="scT">Descargar el recetario</h2><p>Escribe la clave otra vez y se guarda el PDF en tu dispositivo.</p><form><label for="scC">Clave</label><input id="scC" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" required><div><button type="button" class="no">Cerrar</button><button class="si">Descargar</button></div><p role="status"></p></form>`;
+  d.setAttribute('aria-labelledby', 'scT'); document.body.append(d);
+  const c = d.querySelector('input'), e = d.querySelector('[role=status]'), b = d.querySelector('.si');
+  d.querySelector('.no').onclick = () => d.close();
+  d.querySelector('form').onsubmit = async ev => {
+    ev.preventDefault(); b.disabled = true; e.textContent = 'Preparando el PDF…';
+    try {
+      const pdf = await abre('recetario.bin', c.value);
+      if (!pdf) { e.textContent = FALLA; c.select(); return; }
+      const u = URL.createObjectURL(new Blob([pdf], {type: 'application/pdf'}));
+      Object.assign(document.createElement('a'), {href: u, download: 'Recetario rebelde - Sana Cuchara.pdf'}).click();
+      setTimeout(() => URL.revokeObjectURL(u), 60000);
+      e.textContent = 'Listo. El PDF quedó en tus descargas.';
+    } catch { e.textContent = 'No se pudo descargar. Revisa tu conexión e inténtalo otra vez.'; }
+    finally { b.disabled = false; }
+  };
+  document.addEventListener('click', ev => { if (ev.target.closest('[data-descargar]')) { ev.preventDefault(); c.value = ''; e.textContent = ''; d.showModal(); c.focus(); } });
+};
+
+const f = document.querySelector('form'), clave = document.getElementById('clave'), estado = document.getElementById('estado'), b = f.querySelector('button');
+const entra = async () => {
+  b.disabled = true; estado.textContent = 'Abriendo el recetario…';
+  try {
+    const h = await abre('recetario-web.bin', clave.value);
+    if (!h) { memoria.v = ''; estado.textContent = FALLA; clave.select(); return; }
+    memoria.v = clave.value; // solo hasta cerrar la pestaña, para no pedirla al recargar
+    document.open(); document.write(new TextDecoder().decode(h)); document.close();
+    document.body ? descarga() : addEventListener('DOMContentLoaded', descarga);
+  } catch { estado.textContent = RED; }
+  finally { b.disabled = false; }
+};
+f.addEventListener('submit', e => { e.preventDefault(); entra(); });
+if (memoria.v) { clave.value = memoria.v; entra(); } else clave.focus({preventScroll: true});
+}
+</script>
+</body>
+</html>

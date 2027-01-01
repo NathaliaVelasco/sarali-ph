@@ -367,7 +367,7 @@ fieldset{border:0;margin:20px 0;padding:0;display:grid;grid-template-columns:rep
 footer .sellos img{width:auto;height:28px}footer .sellos img+img{height:20px}
 .acc{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
 .acc .btn{flex:1 1 240px}
-.acc .btn+.btn{background:none;color:#fff;box-shadow:inset 0 0 0 2px #fff;flex:0 1 auto}
+.acc .btn.luego{background:none;color:#fff;box-shadow:inset 0 0 0 2px #fff}
 #aviso{min-height:24px;margin-top:12px;font-size:15px;font-weight:500}
 
 /* Origen */
@@ -581,7 +581,7 @@ footer img{width:150px}
       </details>
       <label for="mensaje">Así queda tu mensaje</label>
       <textarea id="mensaje" readonly></textarea>
-      <div class="acc"><a class="btn" id="enviar" target="_blank" rel="noopener"></a><button class="btn" type="button" id="copiar">Copiar mensaje</button></div>
+      <div class="acc"><button class="btn" type="button" id="copiar">1. Copiar mi pedido</button><a class="btn" id="enviar" target="_blank" rel="noopener"></a></div>
       <p id="aviso" role="status"></p>
     </form>
   </div>
@@ -686,7 +686,15 @@ for (let i = 1; i < 32; i++) $('dia').add(new Option(i, i));
 MESES.forEach((m, i) => $('mes').add(new Option(m, i + 1)));
 const v = i => $(i).value.trim();
 const celular = () => { const n = v('celular').replace(/\D/g, '').replace(/^57(?=3\d{9}$)/, ''); return /^3\d{9}$/.test(n) ? n : ''; };
-let datos = {};
+let datos = {}, copiado = null, intento = null;
+/* Resalta el paso que sigue; si el pedido cambia, hay que copiarlo otra vez */
+const paso = () => {
+  const ya = copiado === $('mensaje').value;
+  $('copiar').hidden = !!WHATSAPP;
+  $('copiar').textContent = ya ? '✓ Pedido copiado' : '1. Copiar mi pedido';
+  $('enviar').textContent = WHATSAPP ? 'Enviar por WhatsApp' : '2. Abrir Instagram y pegar';
+  $('copiar').classList.toggle('luego', ya); $('enviar').classList.toggle('luego', !WHATSAPP && !ya);
+};
 const pinta = () => {
   const el = items.filter(i => q[i.id] > 0), otra = $('otra').checked, nombre = $('nombre').value.trim(), pago = $('forma').elements.pago.value, cliente = $('forma').elements.cliente.value;
   const sub = el.reduce((t,i) => t + i.precio * q[i.id], 0), uds = el.reduce((t,i) => t + q[i.id], 0), caja = q.caja > 0;
@@ -710,7 +718,7 @@ const pinta = () => {
   $('recibe').hidden = otra;
   datos = {nombre, celular: celular(), cliente, productos: el.map(i => `${q[i.id]} × ${i.nombre}`).join(', '), frascos: uds, total: sub + env, ciudad: otra ? 'Otra ciudad' : 'Medellín', pago, hora: otra ? '' : v('hora'),
     dia: v('dia'), mes: v('mes'), gustos: v('gustos'), para: v('para'), alimentacion: v('alimentacion'), referido: v('referido'), autoriza: $('autoriza').checked, mensajes: $('mensajes').checked};
-  $('enviar').textContent = WHATSAPP ? 'Enviar por WhatsApp' : 'Copiar y abrir Instagram';
+  paso();
   $('enviar').href = WHATSAPP ? `https://wa.me/${WHATSAPP}?text=${encodeURIComponent($('mensaje').value)}` : INSTAGRAM;
   $('barra').textContent = `Ver pedido (${uds})${sub ? ' · ' + pesos(sub) : ''}`;
   barra(uds);
@@ -720,9 +728,15 @@ let enPedido = false, total = 0;
 const barra = n => { if (n !== undefined) total = n; $('barra').hidden = !total || enPedido; };
 const mira = new IntersectionObserver(e => { enPedido = e[0].isIntersecting; barra(); });
 mira.observe($('pedido'));
+/* Copiar y abrir van en dos toques: en el iPhone, abrir Instagram en el mismo toque interrumpe la copia */
 const copia = async () => {
-  try { await navigator.clipboard.writeText($('mensaje').value); $('aviso').textContent = 'Mensaje copiado. Pégalo en el chat de Instagram.'; }
-  catch { $('mensaje').focus(); $('mensaje').select(); $('aviso').textContent = 'No se pudo copiar solo. El texto quedó seleccionado: cópialo y pégalo en el chat.'; }
+  const m = $('mensaje'), texto = m.value; let ok = false; intento = texto;
+  m.focus({preventScroll: true}); m.select(); m.setSelectionRange(0, texto.length);
+  try { ok = document.execCommand('copy'); } catch {}
+  try { await navigator.clipboard.writeText(texto); ok = true; } catch {}
+  if (ok) { copiado = texto; m.setSelectionRange(0, 0); m.blur(); paso(); $('enviar').focus({preventScroll: true}); }
+  $('aviso').textContent = ok ? 'Pedido copiado. Ahora abre Instagram, deja presionado el campo «Mensaje…», toca Pegar y envíalo.'
+    : 'Tu navegador no dejó copiar. Deja presionado el texto de arriba, elige Copiar y luego abre Instagram.';
 };
 $('productos').addEventListener('click', e => { const b = e.target.closest('.paso button'); if (!b) return; const id = b.closest('.paso').dataset.id; q[id] = Math.max(0, Math.min(99, (q[id] || 0) + +b.dataset.s)); pinta(); });
 $('forma').addEventListener('input', e => { e.target.removeAttribute('aria-invalid'); pinta(); });
@@ -744,7 +758,9 @@ const registra = () => {
 };
 $('forma').addEventListener('submit', e => e.preventDefault());
 $('copiar').addEventListener('click', () => { if (completo()) { copia(); registra(); } });
-$('enviar').addEventListener('click', e => { if (!completo()) return e.preventDefault(); if (!WHATSAPP) copia(); registra(); });
+$('enviar').addEventListener('click', e => { if (!completo()) return e.preventDefault();
+  if (!WHATSAPP && intento !== $('mensaje').value) { e.preventDefault(); $('aviso').textContent = 'Primero toca «Copiar mi pedido».'; $('copiar').focus(); return; }
+  registra(); });
 pinta();
 
 /* Fotos de cada producto: deslizar, flechas o puntos */

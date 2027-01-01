@@ -47,7 +47,7 @@
    "@type": "Product",
    "name": "Mermelada de frutos rojos",
    "description": "Mora, fresa, arándanos y canela. Endulzada con panela.",
-   "image": ["fotos/p-rojos-1.jpg", "fotos/p-rojos-2.jpg", "fotos/p-rojos-3.jpg"],
+   "image": ["fotos/p-rojos-1.jpg", "fotos/p-rojos-2.jpg", "fotos/p-rojos-4.jpg"],
    "brand": {
     "@type": "Brand",
     "name": "Sana Cuchara"
@@ -65,7 +65,7 @@
    "@type": "Product",
    "name": "Mermelada de frutos amarillos",
    "description": "Uchuva, mango, piña, maracuyá y jengibre. Endulzada con panela.",
-   "image": ["fotos/p-amarillos-1.jpg", "fotos/p-amarillos-2.jpg", "fotos/p-amarillos-3.jpg"],
+   "image": ["fotos/p-amarillos-1.jpg", "fotos/p-amarillos-2.jpg", "fotos/p-amarillos-4.jpg"],
    "brand": {
     "@type": "Brand",
     "name": "Sana Cuchara"
@@ -348,6 +348,19 @@ fieldset{border:0;margin:20px 0;padding:0;display:grid;grid-template-columns:rep
 .pedido fieldset label:has(:checked){background:var(--piel);color:var(--tinta)}
 .pedido fieldset b{display:block;font-size:16px;font-weight:600}
 .pedido fieldset input{accent-color:var(--barro);margin:0 6px 0 0;width:16px;height:16px;vertical-align:-2px}
+.par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.par.tres{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pedido input[type=tel],.pedido select{width:100%;min-height:50px;padding:12px 16px;border:0;border-radius:14px;background:#fff;color:var(--tinta);font:16px/1.5 Poppins,system-ui,sans-serif}
+.pedido select{padding-inline:12px}
+.pedido ::placeholder{color:#7a655c;opacity:1}
+.mas{margin:18px 0;border-radius:14px;background:var(--hondo);padding:0 16px}
+.mas summary{padding:14px 0;font-weight:600;cursor:pointer}
+.mas[open]{padding-bottom:18px}
+.mas>label{margin-top:16px}
+.mas p{font-size:14px}.mas p+p{margin-top:10px}
+.pedido .casilla{display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:15px;margin:14px 0;cursor:pointer}
+.casilla input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--uchuva)}
+.pedido [aria-invalid=true]{outline:3px solid var(--uchuva);outline-offset:2px}
+.par{align-items:end}
 .acc{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
 .acc .btn{flex:1 1 240px}
 .acc .btn+.btn{background:none;color:#fff;box-shadow:inset 0 0 0 2px #fff;flex:0 1 auto}
@@ -358,7 +371,28 @@ fieldset{border:0;margin:20px 0;padding:0;display:grid;grid-template-columns:rep
 .autora picture{display:block}
 .autora img{display:block;width:100%;height:clamp(460px,54vw,760px);object-fit:cover;object-position:50% 0}
 .sara{padding:40px clamp(20px,6vw,90px) 40px clamp(12px,3vw,48px);max-width:560px}
-.sara p{margin:18px 0 28px;font-size:18px}
+.sara p{margin:18px 0 0;font-size:18px}.sara .btn{margin-top:28px}
+
+@media(min-width:761px){.pedido>div:not(.gotas)>div:first-child{position:sticky;top:24px}}
+
+/* Clientes frecuentes y cocina */
+.vuelve{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--uchuva);align-items:center}
+.vuelve>img{width:100%;height:100%;min-height:520px;object-fit:cover}
+.vuelve>div{padding:clamp(44px,6vw,84px) max(5vw,20px,calc((100vw - 1240px)/2)) clamp(44px,6vw,84px) clamp(24px,5vw,72px)}
+.vuelve>div>p{margin-top:16px;font-size:18px}
+.vuelve dl{margin:26px 0 0}
+.vuelve dl div{padding:14px 0;border-top:1px solid #33170f59}
+.vuelve dt{font:400 20px/1.25 "Libre Caslon Text",Georgia,serif}.vuelve dd{margin:4px 0 0}
+.recetas{background:var(--arcilla)}
+.recetas>div{padding:clamp(44px,6vw,84px) clamp(24px,5vw,72px) clamp(44px,6vw,84px) max(5vw,20px,calc((100vw - 1240px)/2))}
+#abre{margin-top:28px}#abre label{display:block;font-weight:600;margin-bottom:8px}
+#abre div{display:flex;flex-wrap:wrap;gap:12px}
+#abre input{flex:1 1 180px;min-height:50px;padding:12px 16px;border:2px solid var(--barro);border-radius:14px;background:#fff;color:var(--tinta);font:500 18px/1.4 Poppins,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.06em}
+#abre input::placeholder{color:#7a655c;opacity:1}
+#abre .btn{background:var(--barro);color:#fff}#abre .btn:disabled{opacity:.6;cursor:progress}
+#estado{min-height:26px;margin-top:10px;font-weight:500}
+.cocina{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.cocina img{width:100%;height:clamp(240px,24vw,420px);object-fit:cover}
 
 /* Reseñas */
 .voces{background:linear-gradient(#2e130cb0,#2e130cb0),url(fotos/olla-tierra.jpg) center/cover;color:#fff}
@@ -405,6 +439,8 @@ footer img{width:150px}
  .autora img{height:auto;aspect-ratio:1/1.08}
  .sara{padding:8px 20px 56px;max-width:none}
  .pedido>div:not(.gotas){grid-template-columns:minmax(0,1fr)}
+.vuelve{grid-template-columns:minmax(0,1fr)}.vuelve>img{min-height:0;aspect-ratio:1.25}.vuelve>div{padding-inline:20px}
+ .cocina{grid-template-columns:repeat(3,minmax(0,1fr))}.cocina img{height:auto;aspect-ratio:1}
  .voces ul,.dudas>div:not(.gotas){columns:1}
 }
 @media(min-width:561px) and (max-width:760px){.hero{aspect-ratio:9/16}}
@@ -414,6 +450,7 @@ footer img{width:150px}
  .menu .paso button{width:36px}.menu .fila b{font-size:19px}
  .plato{height:100%;aspect-ratio:auto;min-height:190px}
  .flecha{display:none}
+ .par.tres{grid-template-columns:repeat(2,minmax(0,1fr))}.par.tres>:last-child{grid-column:1/-1}
  .menu .txt{padding:16px 12px 16px 14px}
  .cab{margin-bottom:32px}
  .gotas{--g:46px}.gota{left:10px;width:13px}.gota~.gota{display:none}
@@ -465,9 +502,9 @@ footer img{width:150px}
   <div class="gotas" aria-hidden="true"><div><svg class="charco" viewBox="0 0 100 124"><path fill="#f2bf45" d="M0 0H100C97 9 90 10 87 18c-2 7 0 17-5 17s-4-9-7-14c-4-6-10-3-11 6-2 13 1 36-7 36s-5-22-8-32c-3-8-11-7-13 2-3 16 1 62-9 62S20 58 17 47C14 38 5 41 0 50Z"/><path fill="#fdeab0" d="M24 62c0 9 0 19 2 25-4-3-5-16-4-25ZM54 40c0 6 0 12 1 16-3-2-4-10-3-16Z"/></svg><svg class="gota" viewBox="0 0 40 56" style="--x:27%;--t:0.2;--o:calc(var(--g)*0.8);--d:7s;--r:-1s;--y:34cqh"><path fill="#f2bf45" d="M20 0C22 17 36 25 36 39a16 16 0 0 1-32 0C4 25 18 17 20 0Z"/><path fill="#fdeab0" d="M11 36c0 7 3 10 7 11-7 1-11-4-11-10 0-3 2-7 4-9Z"/></svg><svg class="gota" viewBox="0 0 40 56" style="--x:57%;--t:0.15;--o:calc(var(--g)*0.5);--d:9s;--r:-5s;--y:62cqh"><path fill="#f2bf45" d="M20 0C22 17 36 25 36 39a16 16 0 0 1-32 0C4 25 18 17 20 0Z"/><path fill="#fdeab0" d="M11 36c0 7 3 10 7 11-7 1-11-4-11-10 0-3 2-7 4-9Z"/></svg><svg class="gota" viewBox="0 0 40 56" style="--x:82%;--t:0.12;--o:calc(var(--g)*0.25);--d:8s;--r:-3.2s;--y:82cqh"><path fill="#f2bf45" d="M20 0C22 17 36 25 36 39a16 16 0 0 1-32 0C4 25 18 17 20 0Z"/><path fill="#fdeab0" d="M11 36c0 7 3 10 7 11-7 1-11-4-11-10 0-3 2-7 4-9Z"/></svg></div><div><svg class="charco" viewBox="0 0 100 124"><path fill="#f2bf45" d="M0 0H100C97 9 90 10 87 18c-2 7 0 17-5 17s-4-9-7-14c-4-6-10-3-11 6-2 13 1 36-7 36s-5-22-8-32c-3-8-11-7-13 2-3 16 1 62-9 62S20 58 17 47C14 38 5 41 0 50Z"/><path fill="#fdeab0" d="M24 62c0 9 0 19 2 25-4-3-5-16-4-25ZM54 40c0 6 0 12 1 16-3-2-4-10-3-16Z"/></svg><svg class="gota" viewBox="0 0 40 56" style="--x:27%;--t:0.2;--o:calc(var(--g)*0.8);--d:8s;--r:-4.5s;--y:48cqh"><path fill="#f2bf45" d="M20 0C22 17 36 25 36 39a16 16 0 0 1-32 0C4 25 18 17 20 0Z"/><path fill="#fdeab0" d="M11 36c0 7 3 10 7 11-7 1-11-4-11-10 0-3 2-7 4-9Z"/></svg><svg class="gota" viewBox="0 0 40 56" style="--x:57%;--t:0.15;--o:calc(var(--g)*0.5);--d:7.5s;--r:-2s;--y:22cqh"><path fill="#f2bf45" d="M20 0C22 17 36 25 36 39a16 16 0 0 1-32 0C4 25 18 17 20 0Z"/><path fill="#fdeab0" d="M11 36c0 7 3 10 7 11-7 1-11-4-11-10 0-3 2-7 4-9Z"/></svg><svg class="gota" viewBox="0 0 40 56" style="--x:82%;--t:0.12;--o:calc(var(--g)*0.25);--d:9.5s;--r:-7s;--y:74cqh"><path fill="#f2bf45" d="M20 0C22 17 36 25 36 39a16 16 0 0 1-32 0C4 25 18 17 20 0Z"/><path fill="#fdeab0" d="M11 36c0 7 3 10 7 11-7 1-11-4-11-10 0-3 2-7 4-9Z"/></svg></div></div>
   <div class="cab"><h2>Menú y precios</h2><p>Elige cuántos frascos quieres y arma tu pedido. Sara te confirma disponibilidad y precio final cuando le escribes.</p></div>
   <div class="menu" id="productos">
-    <article><div class="plato"><div class="tira" tabindex="0" role="group" aria-label="Fotos de Mermelada de frutos rojos"><img src="fotos/p-rojos-1.jpg" alt="Mermelada de frutos rojos en frasco con cuchara de madera" width="900" height="804" loading="lazy"><img src="fotos/p-rojos-2.jpg" alt="Mermelada de frutos rojos servida en cucharas de madera" width="900" height="804" loading="lazy"><img src="fotos/p-rojos-3.jpg" alt="Mermelada de frutos rojos cocinándose en la olla" width="900" height="804" loading="lazy"></div></div><div class="txt"><h3>Mermelada de frutos rojos</h3><p>Mora, fresa, arándanos y canela. Endulzada con panela.</p>
+    <article><div class="plato"><div class="tira" tabindex="0" role="group" aria-label="Fotos de Mermelada de frutos rojos"><img src="fotos/p-rojos-1.jpg" alt="Mermelada de frutos rojos en frasco con cuchara de madera" width="900" height="804" loading="lazy"><img src="fotos/p-rojos-2.jpg" alt="Mermelada de frutos rojos servida en cucharas de madera" width="900" height="804" loading="lazy"><img src="fotos/p-rojos-4.jpg" alt="Mermelada de frutos rojos cocinándose en la olla" width="900" height="804" loading="lazy"></div></div><div class="txt"><h3>Mermelada de frutos rojos</h3><p>Mora, fresa, arándanos y canela. Endulzada con panela.</p>
       <div class="fila"><span><b>$15.000</b><small>220 g</small></span><div class="paso" data-id="rojos" data-precio="15000" data-nombre="Mermelada de frutos rojos 220 g"><button type="button" data-s="-1" aria-label="Quitar Mermelada de frutos rojos 220 g">−</button><output>0</output><button type="button" data-s="1" aria-label="Agregar Mermelada de frutos rojos 220 g">+</button></div></div></div></article>
-    <article><div class="plato"><div class="tira" tabindex="0" role="group" aria-label="Fotos de Mermelada de frutos amarillos"><img src="fotos/p-amarillos-1.jpg" alt="Mermelada de frutos amarillos en una cuchara de madera" width="900" height="804" loading="lazy"><img src="fotos/p-amarillos-2.jpg" alt="Mermelada de frutos amarillos cocinándose con uchuva y maracuyá" width="900" height="804" loading="lazy"><img src="fotos/p-amarillos-3.jpg" alt="Mermelada de frutos amarillos vista de cerca en la olla" width="900" height="804" loading="lazy"></div></div><div class="txt"><h3>Mermelada de frutos amarillos</h3><p>Uchuva, mango, piña, maracuyá y jengibre. Endulzada con panela.</p>
+    <article><div class="plato"><div class="tira" tabindex="0" role="group" aria-label="Fotos de Mermelada de frutos amarillos"><img src="fotos/p-amarillos-1.jpg" alt="Mermelada de frutos amarillos en una cuchara de madera" width="900" height="804" loading="lazy"><img src="fotos/p-amarillos-2.jpg" alt="Mermelada de frutos amarillos cocinándose con uchuva y maracuyá" width="900" height="804" loading="lazy"><img src="fotos/p-amarillos-4.jpg" alt="Mermelada de frutos amarillos vista de cerca en la olla" width="900" height="804" loading="lazy"></div></div><div class="txt"><h3>Mermelada de frutos amarillos</h3><p>Uchuva, mango, piña, maracuyá y jengibre. Endulzada con panela.</p>
       <div class="fila"><span><b>$15.000</b><small>220 g</small></span><div class="paso" data-id="amarillos" data-precio="15000" data-nombre="Mermelada de frutos amarillos 220 g"><button type="button" data-s="-1" aria-label="Quitar Mermelada de frutos amarillos 220 g">−</button><output>0</output><button type="button" data-s="1" aria-label="Agregar Mermelada de frutos amarillos 220 g">+</button></div></div></div></article>
     <article><div class="plato"><div class="tira" tabindex="0" role="group" aria-label="Fotos de Crema de almendras"><img src="fotos/p-almendras-1.jpg" alt="Crema de almendras en frasco de vidrio" width="900" height="804" loading="lazy"><img src="fotos/p-almendras-2.jpg" alt="Crema de almendras en frasco con tapa dorada" width="900" height="804" loading="lazy"><img src="fotos/p-almendras-3.jpg" alt="Crema de almendras en una cuchara de madera" width="900" height="804" loading="lazy"></div></div><div class="txt"><h3>Crema de almendras</h3><p>Crema de almendras naturales.</p>
       <div class="fila"><span><b>$36.000</b><small>220 g</small></span><div class="paso" data-id="almendras" data-precio="36000" data-nombre="Crema de almendras 220 g"><button type="button" data-s="-1" aria-label="Quitar Crema de almendras 220 g">−</button><output>0</output><button type="button" data-s="1" aria-label="Agregar Crema de almendras 220 g">+</button></div></div></div></article>
@@ -496,8 +533,15 @@ footer img{width:150px}
       <p class="nota" id="nota"></p>
     </div>
     <form id="forma">
-      <label for="nombre">Tu nombre</label>
-      <input type="text" id="nombre" autocomplete="given-name">
+      <fieldset>
+        <legend>¿Ya has comprado antes?</legend>
+        <label><b><input type="radio" name="cliente" value="nuevo" checked>Es mi primera vez</b>Sara te registra con tu celular.</label>
+        <label><b><input type="radio" name="cliente" value="viejo">Ya soy cliente</b>Usa el mismo celular de siempre.</label>
+      </fieldset>
+      <div class="par">
+        <div><label for="nombre">Tu nombre</label><input type="text" id="nombre" autocomplete="given-name" maxlength="60"></div>
+        <div><label for="celular">Tu celular</label><input type="tel" id="celular" autocomplete="tel-national" inputmode="tel" maxlength="20" placeholder="300 000 0000"></div>
+      </div>
       <fieldset>
         <legend>¿A dónde va?</legend>
         <label><b><input type="radio" name="lugar" id="medellin" value="m" checked>Medellín</b>Llega al día siguiente. Pagas el domicilio según la tarifa de la app, desde el centro.</label>
@@ -509,12 +553,71 @@ footer img{width:150px}
         <label><b><input type="radio" name="pago" value="Bre-B">Bre-B</b>Con llave, desde la app de tu banco.</label>
       </fieldset>
       <p class="nota" style="margin:-8px 0 18px">Sara te envía los datos para pagar cuando confirma tu pedido.</p>
+      <div id="recibe"><label for="hora">¿Cuándo puedes recibirlo?</label>
+      <select id="hora"><option value="">A cualquier hora</option><option>En la mañana</option><option>En la tarde</option></select></div>
+      <details class="mas">
+        <summary>Cuéntale más a Sara (opcional)</summary>
+        <div class="par tres">
+          <div><label for="dia">Cumpleaños</label><select id="dia" aria-label="Día de tu cumpleaños"><option value="">Día</option></select></div>
+          <div><label for="mes" class="vacia" aria-hidden="true">&nbsp;</label><select id="mes" aria-label="Mes de tu cumpleaños"><option value="">Mes</option></select></div>
+          <div><label for="gustos">Prefieres</label><select id="gustos"><option value="">De todo</option><option>Dulce</option><option>Salado</option></select></div>
+        </div>
+        <label for="para">¿Para quién es?</label>
+        <select id="para"><option value="">Sin especificar</option><option>Para mi casa</option><option>Para regalar</option><option>Para una fecha especial</option></select>
+        <label for="alimentacion">Alergias o alimentación</label>
+        <input type="text" id="alimentacion" maxlength="200" aria-describedby="ayudaAl">
+        <p class="nota" id="ayudaAl">No tienes que contarlo. Si lo escribes, autorizas a Sara a usarlo solo para preparar tus pedidos.</p>
+        <label for="referido">¿Quién te recomendó?</label>
+        <input type="text" id="referido" maxlength="60" placeholder="Solo el nombre">
+      </details>
+      <label class="casilla"><input type="checkbox" id="autoriza"><span>Autorizo a Sara a guardar mis datos para atender mis pedidos y llevar mi historial de compras.</span></label>
+      <label class="casilla"><input type="checkbox" id="mensajes"><span>Quiero que me escriba por mi cumpleaños, para avisarme de sabores nuevos o recordarme mi próximo frasco (opcional).</span></label>
+      <details class="mas aviso"><summary>Cómo se cuidan tus datos</summary>
+        <p>Sara Patiño, de Sana Cuchara Rebelde, guarda tu nombre, celular, pedidos y lo que elijas contarle. Los usa para entregar tus pedidos, reconocerte como cliente y darte obsequios. No los vende ni los comparte, salvo lo necesario para entregarte el pedido.</p>
+        <p>Puedes pedirle que te los muestre, los corrija o los borre, y retirar tu autorización, en <a href="https://www.instagram.com/sana.cuchara.rebelde" target="_blank" rel="noopener">@sana.cuchara.rebelde</a>. Si no quedas conforme, puedes acudir a la Superintendencia de Industria y Comercio.</p>
+      </details>
       <label for="mensaje">Así queda tu mensaje</label>
       <textarea id="mensaje" readonly></textarea>
       <div class="acc"><a class="btn" id="enviar" target="_blank" rel="noopener"></a><button class="btn" type="button" id="copiar">Copiar mensaje</button></div>
       <p id="aviso" role="status"></p>
     </form>
   </div>
+</section>
+
+<section class="vuelve" id="frecuentes">
+  <img src="fotos/k-frascos.jpg" alt="Cinco frascos de cremas junto a montones de especias sobre una tabla de madera" width="1100" height="900" loading="lazy">
+  <div>
+    <h2>Volver tiene regalo</h2>
+    <p>Aquí no hay descuentos. Sara agradece con obsequios de su cocina.</p>
+    <dl>
+      <div><dt>Compras en el mismo trimestre</dt><dd>Cada vez que vuelves, el obsequio crece.</dd></div>
+      <div><dt>Tu cumpleaños</dt><dd>El pedido de ese mes lleva un detalle dulce.</dd></div>
+      <div><dt>Lotes pequeños</dt><dd>Quienes más compran se enteran primero.</dd></div>
+      <div><dt>Recomiendas a alguien</dt><dd>Hay un producto extra para los dos.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="cocina" aria-label="Fotos de la cocina de Sara">
+  <img src="fotos/k-mermeladas.jpg" alt="Cuatro frascos de mermelada amarilla y roja con cucharas de madera" width="900" height="900" loading="lazy">
+  <img src="fotos/k-cremas.jpg" alt="Frascos abiertos de cremas vistos desde arriba" width="900" height="1130" loading="lazy">
+  <img src="fotos/k-golden.jpg" alt="Golden milk en polvo con una cuchara de madera" width="900" height="900" loading="lazy">
+  <img src="fotos/k-avena.jpg" alt="Galleta de avena con arándanos" width="900" height="900" loading="lazy">
+  <img src="fotos/k-especias.jpg" alt="Cucharas con cremas de distintos colores y especias en polvo" width="900" height="1130" loading="lazy">
+  <img src="fotos/k-mani.jpg" alt="Crema de maní que cae de una cuchara al frasco" width="900" height="960" loading="lazy">
+</section>
+
+<section class="vuelve recetas" id="recetario">
+  <div>
+    <h2>Recetario rebelde</h2>
+    <p>18 recetas para llegar al fondo del frasco: fideos con salsa de maní, arepas doradas en ghee, vinagreta de frutos rojos y más.</p>
+    <form id="abre">
+      <label for="codigo">Escribe el código que te dio Sara</label>
+      <div><input type="text" id="codigo" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" placeholder="XXXX-XXXX" required><button class="btn">Descargar</button></div>
+      <p id="estado" role="status"></p>
+    </form>
+  </div>
+  <img src="fotos/k-recetario.jpg" alt="Cinco frascos de cremas con tapa dorada sobre una tela clara" width="1100" height="1019" loading="lazy">
 </section>
 
 <section class="voces band" id="voces">
@@ -545,7 +648,8 @@ footer img{width:150px}
   <picture><source media="(max-width:760px)" srcset="fotos/sara-retrato-movil.jpg" width="900" height="972"><img src="fotos/sara-retrato.jpg" alt="Retrato de Sara Patiño, creadora de Sana Cuchara" width="1088" height="1257"></picture>
   <div class="sara">
     <h2>Hola, soy Sara</h2>
-    <p>Soy la persona encargada de elaborar los productos. Sana Cuchara nace desde la experiencia personal.</p>
+    <p>Sana Cuchara nace desde la experiencia personal. Ser real y profundamente feliz con lo que comemos es posible, sin ismos y dietas.</p>
+    <p>Cocina rebelde porque creo que es posible transformar la economía y la sociedad desde el indispensable acto de comer.</p>
     <a class="btn" href="https://www.instagram.com/sana.cuchara.rebelde" target="_blank" rel="noopener">Ver la cocina en Instagram</a>
   </div>
 </section>
@@ -566,14 +670,22 @@ footer img{width:150px}
 const WHATSAPP = '';
 const INSTAGRAM = 'https://ig.me/m/sana.cuchara.rebelde';
 const ENVIO_NACIONAL = 18300;
+/* Dirección del registro en el Drive de Sara (termina en /exec). Vacía: el pedido solo va en el mensaje. */
+const REGISTRO = '';
 const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = i => document.getElementById(i), pesos = n => '$' + String(n).replace(/\B(?=(\d{3})+$)/g, '.');
 const items = [...document.querySelectorAll('.paso')].map(c => ({c, id: c.dataset.id, precio: +c.dataset.precio, nombre: c.dataset.nombre}));
 let q = {};
-try { const s = JSON.parse(localStorage.sanaCuchara || '{}'); q = s.q || {}; $('nombre').value = s.nombre || ''; if (s.otra) $('otra').checked = true; if (s.pago) $('forma').elements.pago.value = s.pago; } catch {}
+try { const s = JSON.parse(localStorage.sanaCuchara || '{}'); q = s.q || {}; $('nombre').value = s.nombre || ''; $('celular').value = s.celular || ''; if (s.cliente) $('forma').elements.cliente.value = s.cliente; if (s.otra) $('otra').checked = true; if (s.pago) $('forma').elements.pago.value = s.pago; } catch {}
 
+const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+for (let i = 1; i < 32; i++) $('dia').add(new Option(i, i));
+MESES.forEach((m, i) => $('mes').add(new Option(m, i + 1)));
+const v = i => $(i).value.trim();
+const celular = () => { const n = v('celular').replace(/\D/g, '').replace(/^57(?=3\d{9}$)/, ''); return /^3\d{9}$/.test(n) ? n : ''; };
+let datos = {};
 const pinta = () => {
-  const el = items.filter(i => q[i.id] > 0), otra = $('otra').checked, nombre = $('nombre').value.trim(), pago = $('forma').elements.pago.value;
+  const el = items.filter(i => q[i.id] > 0), otra = $('otra').checked, nombre = $('nombre').value.trim(), pago = $('forma').elements.pago.value, cliente = $('forma').elements.cliente.value;
   const sub = el.reduce((t,i) => t + i.precio * q[i.id], 0), uds = el.reduce((t,i) => t + q[i.id], 0), caja = q.caja > 0;
   for (const i of items) { const c = i.c, n = q[i.id] || 0; c.querySelector('output').textContent = n; c.classList.toggle('hay', n > 0); c.querySelector('button').disabled = !n; }
   $('lista').innerHTML = el.length ? el.map(i => `<li><span>${q[i.id]} × ${i.nombre}</span><span>${i.precio ? pesos(i.precio * q[i.id]) : 'A convenir'}</span></li>`).join('') : '<li>Todavía no has elegido nada. Agrega productos desde el menú.</li>';
@@ -583,12 +695,23 @@ const pinta = () => {
   $('nota').textContent = (otra ? '' : 'El total no incluye el domicilio. ') + (caja ? 'El valor de la caja se acuerda con Sara.' : '');
   $('mensaje').value = [`Hola, Sara${nombre ? '. Soy ' + nombre : ''}. Quiero hacer un pedido${el.length ? ':' : '.'}`,
     ...el.map(i => `• ${q[i.id]} × ${i.nombre}${i.precio ? ' (' + pesos(i.precio * q[i.id]) + ')' : ''}`),
-    ...(el.length ? [`Envío: ${otra ? 'otra ciudad (' + pesos(ENVIO_NACIONAL) + ')' : 'Medellín'}`, `Total: ${pesos(sub + env)}${otra ? '' : ' más domicilio'}${caja ? ' más la caja' : ''}`, `Pago: ${pago}`] : [])].join('\n');
+    ...(el.length ? [`Envío: ${otra ? 'otra ciudad (' + pesos(ENVIO_NACIONAL) + ')' : 'Medellín'}`, `Total: ${pesos(sub + env)}${otra ? '' : ' más domicilio'}${caja ? ' más la caja' : ''}`, `Pago: ${pago}`] : []),
+    ...(el.length && !otra && v('hora') ? [`Recibo: ${v('hora').toLowerCase()}`] : []),
+    ...(v('celular') ? [`Celular: ${v('celular')} (${cliente === 'viejo' ? 'ya soy cliente' : 'primera compra'})`] : []),
+    ...(v('dia') && v('mes') ? [`Cumpleaños: ${v('dia')} de ${MESES[v('mes') - 1]}`] : []),
+    ...(v('gustos') ? [`Prefiero: ${v('gustos').toLowerCase()}`] : []),
+    ...(v('para') ? [v('para')] : []),
+    ...(v('alimentacion') ? [`Alergias o alimentación: ${v('alimentacion')}`] : []),
+    ...(v('referido') ? [`Me recomendó: ${v('referido')}`] : []),
+    ...($('autoriza').checked ? [`Autorizo guardar mis datos. Mensajes: ${$('mensajes').checked ? 'sí' : 'no'}.`] : [])].join('\n');
+  $('recibe').hidden = otra;
+  datos = {nombre, celular: celular(), cliente, productos: el.map(i => `${q[i.id]} × ${i.nombre}`).join(', '), frascos: uds, total: sub + env, ciudad: otra ? 'Otra ciudad' : 'Medellín', pago, hora: otra ? '' : v('hora'),
+    dia: v('dia'), mes: v('mes'), gustos: v('gustos'), para: v('para'), alimentacion: v('alimentacion'), referido: v('referido'), autoriza: $('autoriza').checked, mensajes: $('mensajes').checked};
   $('enviar').textContent = WHATSAPP ? 'Enviar por WhatsApp' : 'Copiar y abrir Instagram';
   $('enviar').href = WHATSAPP ? `https://wa.me/${WHATSAPP}?text=${encodeURIComponent($('mensaje').value)}` : INSTAGRAM;
   $('barra').textContent = `Ver pedido (${uds})${sub ? ' · ' + pesos(sub) : ''}`;
   barra(uds);
-  try { localStorage.sanaCuchara = JSON.stringify({q, nombre: $('nombre').value, otra, pago}); } catch {}
+  try { localStorage.sanaCuchara = JSON.stringify({q, nombre: $('nombre').value, celular: $('celular').value, cliente, otra, pago}); } catch {}
 };
 let enPedido = false, total = 0;
 const barra = n => { if (n !== undefined) total = n; $('barra').hidden = !total || enPedido; };
@@ -599,10 +722,26 @@ const copia = async () => {
   catch { $('mensaje').focus(); $('mensaje').select(); $('aviso').textContent = 'No se pudo copiar solo. El texto quedó seleccionado: cópialo y pégalo en el chat.'; }
 };
 $('productos').addEventListener('click', e => { const b = e.target.closest('.paso button'); if (!b) return; const id = b.closest('.paso').dataset.id; q[id] = Math.max(0, Math.min(99, (q[id] || 0) + +b.dataset.s)); pinta(); });
-$('forma').addEventListener('input', pinta);
+$('forma').addEventListener('input', e => { e.target.removeAttribute('aria-invalid'); pinta(); });
+/* Falta algo: lo señala y no deja enviar */
+const completo = () => {
+  const falta = !datos.frascos ? [$('productos'), 'Agrega al menos un producto desde el menú.'] : !datos.nombre ? [$('nombre'), 'Escribe tu nombre.']
+    : !datos.celular ? [$('celular'), 'Escribe tu celular: son 10 números y empieza por 3.'] : !datos.autoriza ? [$('autoriza'), 'Marca la autorización para que Sara pueda guardar tu pedido.'] : null;
+  if (!falta) return true;
+  $('aviso').textContent = falta[1];
+  if (falta[0] !== $('productos')) { falta[0].setAttribute('aria-invalid', 'true'); falta[0].focus(); }
+  return false;
+};
+let ultimo = '', idPedido = '';
+const registra = () => {
+  if (!REGISTRO) return;
+  const t = JSON.stringify(datos); if (t === ultimo) return;
+  ultimo = t; idPedido = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  fetch(REGISTRO, {method: 'POST', mode: 'no-cors', keepalive: true, body: JSON.stringify({...datos, id: idPedido})}).catch(() => { ultimo = ''; });
+};
 $('forma').addEventListener('submit', e => e.preventDefault());
-$('copiar').addEventListener('click', copia);
-$('enviar').addEventListener('click', () => { if (!WHATSAPP) copia(); });
+$('copiar').addEventListener('click', () => { if (completo()) { copia(); registra(); } });
+$('enviar').addEventListener('click', e => { if (!completo()) return e.preventDefault(); if (!WHATSAPP) copia(); registra(); });
 pinta();
 
 /* Fotos de cada producto: deslizar, flechas o puntos */
@@ -617,6 +756,30 @@ for (const plato of document.querySelectorAll('.plato')) {
   plato.append(boton('flecha ant', '‹', `${nom}: anterior`, () => ir(actual() - 1)), boton('flecha sig', '›', `${nom}: siguiente`, () => ir(actual() + 1)), puntos);
   tira.addEventListener('scroll', marca, {passive: true}); marca();
 }
+
+/* Recetario: el archivo está cifrado y solo se abre con un código válido (ver cifrar.py) */
+$('abre').addEventListener('submit', async e => {
+  e.preventDefault();
+  const di = t => { $('estado').textContent = t; }, b = e.target.querySelector('button');
+  const c = $('codigo').value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (c.length !== 8) return di('El código tiene 8 letras y números. Revísalo.');
+  b.disabled = true; di('Abriendo el recetario…');
+  try {
+    const r = await fetch('recetario/recetario.bin'); if (!r.ok) throw 0;
+    const a = new Uint8Array(await r.arrayBuffer()), n = a[20], fin = 21 + n * 60, S = crypto.subtle;
+    const base = await S.importKey('raw', new TextEncoder().encode(c), 'PBKDF2', false, ['deriveKey']);
+    const k = await S.deriveKey({name: 'PBKDF2', hash: 'SHA-256', salt: a.slice(4, 20), iterations: 600000}, base, {name: 'AES-GCM', length: 256}, false, ['decrypt']);
+    let llave;
+    for (let p = 21; p < fin && !llave; p += 60) { try { llave = await S.decrypt({name: 'AES-GCM', iv: a.slice(p, p + 12)}, k, a.slice(p + 12, p + 60)); } catch {} }
+    if (!llave) return di('Ese código no abre el recetario. Revísalo o pídele uno a Sara.');
+    const pdf = await S.decrypt({name: 'AES-GCM', iv: a.slice(fin, fin + 12)}, await S.importKey('raw', llave, 'AES-GCM', false, ['decrypt']), a.slice(fin + 12));
+    const u = URL.createObjectURL(new Blob([pdf], {type: 'application/pdf'}));
+    Object.assign(document.createElement('a'), {href: u, download: 'Recetario rebelde - Sana Cuchara.pdf'}).click();
+    setTimeout(() => URL.revokeObjectURL(u), 60000);
+    di('Listo. El recetario quedó en tus descargas.');
+  } catch { di('No se pudo descargar. Revisa tu conexión e inténtalo otra vez.'); }
+  finally { b.disabled = false; }
+});
 
 /* Reseñas: la animación arranca cuando se ven */
 if (!quieto) {

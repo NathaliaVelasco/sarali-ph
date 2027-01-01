@@ -625,7 +625,7 @@ footer img{width:150px}
       <p id="aviso" role="status"></p>
     </form>
     <div id="listo" hidden>
-      <h3 tabindex="-1" id="listoT">Tu pedido <span id="listoId"></span> está listo</h3>
+      <h3 tabindex="-1" id="listoT">Tu pedido está listo</h3>
       <p id="copiado">Envíalo en el chat de Instagram. Si no aparece escrito, deja presionado el campo del mensaje y toca <b>Pegar</b>.</p>
       <textarea id="aMano" readonly hidden aria-label="Tu pedido, para copiar"></textarea>
       <p id="comoPagar"></p>
@@ -761,13 +761,14 @@ ZONAS.forEach(z => $('zona').add(new Option(z[0], z[0])));
 const bogota = (d = new Date()) => new Date(d.getTime() - 5 * 36e5);
 const trimestre = t => { const d = bogota(new Date(t)); return d.getUTCFullYear() * 4 + Math.floor(d.getUTCMonth() / 3); };
 const limpia = t => { const n = String(t).replace(/\D/g, '').replace(/^57(?=3\d{9}$)/, ''); return /^3\d{9}$/.test(n) ? n : ''; };
-const nuevoId = () => { const abc = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; return `SC-${bogota().getUTCFullYear()}-` + [...crypto.getRandomValues(new Uint8Array(4))].map(n => abc[n % abc.length]).join(''); };
+/* Referencia interna: une el pedido con su corrección y su perfil. No se muestra; el código del cliente (año, mes y consecutivo: 2701-001) lo asigna la hoja de Sara. */
+const nuevoId = () => [...crypto.getRandomValues(new Uint8Array(8))].map(n => n.toString(16).padStart(2, '0')).join('');
 
 /* Lo que recuerda este dispositivo: carrito, datos de entrega, compras y pedidos por anotar */
 let mem = {};
 try { mem = JSON.parse(localStorage.sanaCuchara || '{}'); } catch {}
 const recuerda = o => { Object.assign(mem, o); try { localStorage.sanaCuchara = JSON.stringify(mem); } catch {} };
-let q = mem.q || {}, id = nuevoId(), datos = {}, texto = '', enRegistro = null;
+let q = mem.q || {}, id = nuevoId(), datos = {}, texto = '', enRegistro = null, corrige = false;
 const ponDatos = () => { for (const k of ['nombre', 'direccion', 'ciudad', 'zona']) if (mem[k] && !v(k)) $(k).value = mem[k]; };
 $('celular').value = mem.celular || ''; ponDatos();
 if (mem.hist?.length) forma.cliente.value = 'viejo'; else if (mem.cliente) forma.cliente.value = mem.cliente;
@@ -796,7 +797,7 @@ const pinta = () => {
   $('regalo').lastElementChild.innerHTML = Array.from({length: meta}, (_, i) => `<i${i < n ? ' class="si"' : ''}></i>`).join('');
   const lugar = otra ? v('ciudad') : v('zona');
   datos = {accion: 'pedido', id, nombre: v('nombre'), celular: limpia(v('celular')), cliente, productos: el.map(i => `${q[i.id]} × ${i.nombre}`).join(', '), frascos: uds, total, ciudad: lugar, direccion: v('direccion'), pago, hora: otra ? '' : v('hora'), alimentacion: v('alimentacion'), autoriza: $('autoriza').checked};
-  texto = [`Hola, Sana Cuchara.${datos.nombre ? ' Soy ' + datos.nombre + '.' : ''} Quiero hacer este pedido:`, '', `Pedido ${id}`,
+  texto = [`Hola, Sana Cuchara.${datos.nombre ? ' Soy ' + datos.nombre + '.' : ''} ${corrige ? 'Corrijo mi pedido, queda así' : 'Quiero hacer este pedido'}:`, '',
     ...el.map(i => `• ${q[i.id]} × ${i.nombre}${i.precio ? ': ' + pesos(i.precio * q[i.id]) : ' (a convenir)'}`),
     ...(otra ? [`Envío: ${pesos(ENVIO_NACIONAL)}`] : []), `Total: ${pesos(total)}${otra ? '' : ' más domicilio' + (rango ? ' (aprox. ' + rango + ')' : '')}${caja ? ' más la caja' : ''}`, '',
     `Entrega: ${[lugar, datos.direccion || (cliente === 'viejo' ? 'la dirección de siempre' : '')].filter(Boolean).join(', ')}`,
@@ -850,7 +851,7 @@ const anota = async d => {
 const vacia = async mio => {
   let ok = false;
   for (const d of mem.cola || []) {
-    try { const r = await manda(d); if (r.estado === 'espera') continue; recuerda({cola: mem.cola.filter(x => x !== d)}); if (d === mio) ok = r.estado === 'ok'; } catch { break; }
+    try { const r = await manda(d); if (r.estado === 'espera') continue; recuerda({cola: mem.cola.filter(x => x !== d)}); if (d === mio) ok = r.estado === 'ok' && r; } catch { break; }
   }
   return ok;
 };
@@ -890,14 +891,14 @@ $('enviar').addEventListener('click', e => {
   const d = {...datos}; copiaYAbre(e, texto, sinCopia);
   recuerda({q: {}, nombre: d.nombre, celular: d.celular, direccion: d.direccion || mem.direccion, ciudad: v('ciudad'), zona: v('zona'), otra: $('otra').checked, pago: d.pago,
     hist: [...(mem.hist || []).filter(h => h.id !== id), {id, c: d.celular, t: Date.now()}].slice(-30)});
-  $('listoId').textContent = id; $('anotado').textContent = '';
+  $('anotado').textContent = '';
   $('comoPagar').textContent = PAGOS[d.pago] ? `Para pagar: ${d.pago}, ${PAGOS[d.pago]}. Envíanos el comprobante por el mismo chat.` : `Por ese chat te enviamos los datos para pagar con ${d.pago}.`;
-  anota(d).then(ok => { if (ok) $('anotado').textContent = '✓ Ya quedó anotado en nuestro registro.'; });
+  anota(d).then(r => { if (r && d.id === id) $('anotado').textContent = `✓ Ya quedó anotado${r.codigo ? ' con tu código ' + r.codigo : ''}.`; });
   setTimeout(() => { $('forma').hidden = true; $('listo').hidden = false; $('listoT').focus({preventScroll: true}); (innerWidth < 761 ? $('listo') : $('pedido')).scrollIntoView({behavior: 'auto'}); }, 250);
 });
 $('otraVez').addEventListener('click', e => { if ($('aMano').hidden) copiaYAbre(e, texto, sinCopia); });
-$('corregir').addEventListener('click', () => { $('forma').hidden = false; $('listo').hidden = true; pinta(); guardaCarrito(); });
-$('nuevo').addEventListener('click', () => { q = {}; id = nuevoId(); $('alimentacion').value = ''; forma.cliente.value = 'viejo'; $('forma').hidden = false; $('listo').hidden = true; pinta(); guardaCarrito(); reconoce(); $('menu').scrollIntoView(); });
+$('corregir').addEventListener('click', () => { corrige = true; $('forma').hidden = false; $('listo').hidden = true; pinta(); guardaCarrito(); });
+$('nuevo').addEventListener('click', () => { q = {}; id = nuevoId(); corrige = false; $('alimentacion').value = ''; forma.cliente.value = 'viejo'; $('forma').hidden = false; $('listo').hidden = true; pinta(); guardaCarrito(); reconoce(); $('menu').scrollIntoView(); });
 
 /* Perfil, después del pedido. Va solo a la hoja de Sara, nunca al chat: sin registro conectado no se muestra. */
 $('perfil').hidden = !REGISTRO;

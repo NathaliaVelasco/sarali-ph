@@ -613,7 +613,7 @@ footer img{width:150px}
     <p>18 recetas para llegar al fondo del frasco: fideos con salsa de maní, arepas doradas en ghee, vinagreta de frutos rojos y más.</p>
     <form id="abre">
       <label for="codigo">Escribe el código que te dio Sara</label>
-      <div><input type="text" id="codigo" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" placeholder="XXXX-XXXX" required><button class="btn">Descargar</button></div>
+      <div><input type="text" id="codigo" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" placeholder="Tu código" required><button class="btn">Descargar</button></div>
       <p id="estado" role="status"></p>
     </form>
   </div>
@@ -762,7 +762,7 @@ $('abre').addEventListener('submit', async e => {
   e.preventDefault();
   const di = t => { $('estado').textContent = t; }, b = e.target.querySelector('button');
   const c = $('codigo').value.toUpperCase().replace(/[^A-Z0-9]/g, '');
-  if (c.length !== 8) return di('El código tiene 8 letras y números. Revísalo.');
+  if (c.length < 6) return di('Escribe el código completo.');
   b.disabled = true; di('Abriendo el recetario…');
   try {
     const r = await fetch('recetario/recetario.bin'); if (!r.ok) throw 0;

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Mermeladas artesanales y cremas de frutos secos en Medellín | Sana Cuchara</title>
-<meta name="claude:search" content="Página de una marca de alimentos hechos a mano: mermeladas, cremas de frutos secos, ghee, golden milk y granola. Se mira el menú con precios, se arma un pedido y se copia el mensaje para enviarlo por Instagram. Responde preguntas sobre ingredientes y envíos. Fondo terracota con fotos de cucharas de madera. Landing page, tienda, catálogo, menú.">
+<meta name="claude:search" content="Página de una marca de alimentos hechos a mano: mermeladas, cremas de frutos secos, ghee, golden milk y granola. Se mira el menú con precios, se arma un pedido y se envía por WhatsApp con el mensaje ya escrito. Responde preguntas sobre ingredientes y envíos. Fondo terracota con fotos de cucharas de madera. Landing page, tienda, catálogo, menú.">
 <meta name="description" content="Mermeladas endulzadas con panela, crema de maní sin azúcar añadido, crema de almendras, ghee y granola hechos a mano en Medellín. Mira precios y haz tu pedido.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
@@ -199,7 +199,7 @@
      "name": "¿Cuánto tarda un pedido en Medellín?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Llega al día siguiente. El domicilio sale del centro y se paga según la tarifa de la app."
+      "text": "Si pides antes de las 3 p. m., llega al día siguiente. El domicilio sale del centro: al elegir tu zona ves un valor aproximado, y pagas la tarifa de la app."
      }
     },
     {
@@ -215,7 +215,7 @@
      "name": "¿Cómo puedo pagar?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Con Nequi o con Bre-B, desde la app de tu banco. Eliges el método al armar el pedido y Sara te envía los datos cuando te lo confirma."
+      "text": "Con Nequi o con Bre-B, desde la app de tu banco. Eliges el método al armar el pedido y te enviamos los datos por WhatsApp cuando lo confirmamos."
      }
     },
     {
@@ -370,6 +370,21 @@ footer .sellos img{width:auto;height:28px}footer .sellos img+img{height:20px}
 .acc .btn.luego{background:none;color:#fff;box-shadow:inset 0 0 0 2px #fff}
 #aviso{min-height:24px;margin-top:12px;font-size:15px;font-weight:500}
 
+.campo{margin:18px 0}.par+.nota:empty{display:none}
+#mensaje{white-space:pre-line}
+#regalo{margin-top:24px;padding:18px 20px;border-radius:18px;background:var(--uchuva);color:var(--tinta)}
+#regalo p{font-size:16px;font-weight:500}
+.avance{display:flex;gap:6px;margin-top:14px}.avance i{flex:1;height:8px;border-radius:4px;background:#33170f40}.avance i.si{background:var(--tinta)}
+#listo{scroll-margin-top:28px}@media(max-width:620px){.par.entrega{grid-template-columns:minmax(0,1fr)}}
+#listo h3{font:400 30px/1.25 "Libre Caslon Text",Georgia,serif;margin:0 0 14px;outline:0}#listoId{white-space:nowrap}
+#listo h4{font:400 22px/1.3 "Libre Caslon Text",Georgia,serif;margin:0 0 8px}
+#listo>p+p{margin-top:10px}
+#perfil,.cuida{margin-top:28px;padding:24px 22px;border-radius:18px;background:var(--hondo)}
+#perfil .par{margin-top:18px}.cuida ul{margin:0;padding-left:20px}.cuida li{margin-top:8px;font-size:15px}
+#avisoPerfil{margin-top:12px;font-size:15px}
+.enlace{margin-top:24px;min-height:44px;padding:0;border:0;background:none;color:#fff;font:500 16px Poppins,system-ui,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.pedido [hidden]{display:none!important}
+
 /* Origen */
 .autora{--fondo:#863e32;background:var(--fondo);color:#fff;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;overflow:hidden}
 .autora picture{display:block}
@@ -503,7 +518,7 @@ footer img{width:150px}
 
 <section class="con-gotas band" id="menu">
   <div class="gotas" aria-hidden="true"><i></i><i></i></div>
-  <div class="cab"><h2>Menú y precios</h2><p>Elige cuántos frascos quieres y arma tu pedido. Sara te confirma disponibilidad y precio final cuando le escribes.</p></div>
+  <div class="cab"><h2>Menú y precios</h2><p>Elige cuántos frascos quieres y envía tu pedido por WhatsApp. Ahí te confirmamos disponibilidad.</p></div>
   <div class="menu" id="productos">
     <article><div class="plato"><div class="tira" tabindex="0" role="group" aria-label="Fotos de Mermelada de frutos rojos"><img src="fotos/p-rojos-1.jpg" alt="Mermelada de frutos rojos en frasco con cuchara de madera" width="900" height="804" loading="lazy"><img src="fotos/p-rojos-2.jpg" alt="Mermelada de frutos rojos servida en cucharas de madera" width="900" height="804" loading="lazy"><img src="fotos/p-rojos-4.jpg" alt="Mermelada de frutos rojos cocinándose en la olla" width="900" height="804" loading="lazy"></div></div><div class="txt"><h3>Mermelada de frutos rojos</h3><p>Mora, fresa, arándanos y canela. Endulzada con panela.</p>
       <div class="fila"><span><b>$15.000</b><small>220 g</small></span><div class="paso" data-id="rojos" data-precio="15000" data-nombre="Mermelada de frutos rojos 220 g"><button type="button" data-s="-1" aria-label="Quitar Mermelada de frutos rojos 220 g">−</button><output>0</output><button type="button" data-s="1" aria-label="Agregar Mermelada de frutos rojos 220 g">+</button></div></div></div></article>
@@ -534,56 +549,74 @@ footer img{width:150px}
       <div class="suma" id="envio" style="margin-top:8px"></div>
       <div class="suma total"><span>Total</span><span id="total"></span></div>
       <p class="nota" id="nota"></p>
+      <div id="regalo" hidden><p></p><div class="avance" aria-hidden="true"></div></div>
     </div>
-    <form id="forma">
+    <form id="forma" novalidate>
       <fieldset>
         <legend>¿Ya has comprado antes?</legend>
-        <label><b><input type="radio" name="cliente" value="nuevo" checked>Es mi primera vez</b>Sara te registra con tu celular.</label>
+        <label><b><input type="radio" name="cliente" value="nuevo" checked>Es mi primera vez</b>Te registramos con tu celular.</label>
         <label><b><input type="radio" name="cliente" value="viejo">Ya soy cliente</b>Usa el mismo celular de siempre.</label>
       </fieldset>
       <div class="par">
-        <div><label for="nombre">Tu nombre</label><input type="text" id="nombre" autocomplete="given-name" maxlength="60"></div>
         <div><label for="celular">Tu celular</label><input type="tel" id="celular" autocomplete="tel-national" inputmode="tel" maxlength="20" placeholder="300 000 0000"></div>
+        <div><label for="nombre">Tu nombre</label><input type="text" id="nombre" autocomplete="name" maxlength="60"></div>
       </div>
+      <p class="nota" id="conocido" role="status"></p>
       <fieldset>
         <legend>¿A dónde va?</legend>
-        <label><b><input type="radio" name="lugar" id="medellin" value="m" checked>Medellín</b>Llega al día siguiente. Pagas el domicilio según la tarifa de la app, desde el centro.</label>
-        <label><b><input type="radio" name="lugar" id="otra" value="n">Otra ciudad</b>Ciudades principales, $18.300. La transportadora puede cambiar la tarifa.</label>
+        <label><b><input type="radio" name="lugar" id="medellin" value="m" checked>Medellín y alrededores</b>Llega al día siguiente.</label>
+        <label><b><input type="radio" name="lugar" id="otra" value="n">Otra ciudad</b>Ciudades principales, $18.300.</label>
       </fieldset>
+      <div class="par entrega">
+        <div id="enMedellin"><label for="zona">Zona</label><select id="zona"><option value="">Elige tu zona</option></select></div>
+        <div id="enOtra" hidden><label for="ciudad">Ciudad</label><input type="text" id="ciudad" autocomplete="address-level2" maxlength="40"></div>
+        <div><label for="direccion">Barrio y dirección</label><input type="text" id="direccion" autocomplete="street-address" maxlength="140"></div>
+      </div>
+      <p class="nota" id="llega"></p>
+      <div id="recibe" class="campo"><label for="hora">¿Cuándo puedes recibirlo?</label>
+      <select id="hora"><option value="">A cualquier hora</option><option>En la mañana</option><option>En la tarde</option></select></div>
       <fieldset class="pagos">
         <legend>¿Cómo quieres pagar?</legend>
         <label><b><input type="radio" name="pago" value="Nequi" checked><img src="fotos/pago-nequi.png" alt="Nequi" width="567" height="132"></b>Desde tu cuenta Nequi.</label>
         <label><b><input type="radio" name="pago" value="Bre-B"><img src="fotos/pago-breb.png" alt="Bre-B" width="465" height="132"></b>Con llave, desde la app de tu banco.</label>
       </fieldset>
-      <p class="nota" style="margin:-8px 0 18px">Sara te envía los datos para pagar cuando confirma tu pedido.</p>
-      <div id="recibe"><label for="hora">¿Cuándo puedes recibirlo?</label>
-      <select id="hora"><option value="">A cualquier hora</option><option>En la mañana</option><option>En la tarde</option></select></div>
-      <details class="mas">
-        <summary>Cuéntale más a Sara (opcional)</summary>
+      <div class="campo"><label for="alimentacion">Notas o alergias (opcional)</label>
+      <input type="text" id="alimentacion" maxlength="200" aria-describedby="ayudaAl">
+      <p class="nota" id="ayudaAl">Si nos cuentas una alergia, la usamos solo para preparar tus pedidos.</p></div>
+      <label class="casilla"><input type="checkbox" id="autoriza"><span>Autorizo a Sana Cuchara a guardar mis datos para atender mis pedidos y llevar mi historial de compras.</span></label>
+      <details class="mas aviso"><summary>Cómo cuidamos tus datos</summary>
+        <p>Sara Patiño, de Sana Cuchara Rebelde, guarda tu nombre, celular, dirección, pedidos y lo que elijas contarnos. Los usamos para entregar tus pedidos, reconocerte como cliente y darte obsequios. No los vendemos ni los compartimos, salvo lo necesario para entregarte el pedido. Tu dirección también queda en este dispositivo para no pedírtela otra vez.</p>
+        <p>Puedes pedirnos que te los mostremos, los corrijamos o los borremos, y retirar tu autorización, en <a href="https://www.instagram.com/sana.cuchara.rebelde" target="_blank" rel="noopener">@sana.cuchara.rebelde</a>. Si no quedas conforme, puedes acudir a la Superintendencia de Industria y Comercio.</p>
+      </details>
+      <div class="acc"><a class="btn" id="enviar" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a></div>
+      <p id="aviso" role="status"></p>
+      <details class="mas"><summary>Ver el mensaje que se envía</summary><p id="mensaje"></p></details>
+    </form>
+    <div id="listo" hidden>
+      <h3 tabindex="-1" id="listoT">Tu pedido <span id="listoId"></span> está listo</h3>
+      <p>Toca enviar en WhatsApp para que lo recibamos. Ahí confirmamos disponibilidad y pago.</p>
+      <p id="comoPagar"></p>
+      <p class="nota" id="anotado" role="status"></p>
+      <div class="acc"><a class="btn luego" id="otraVez" target="_blank" rel="noopener">Abrir WhatsApp otra vez</a><button class="btn luego" type="button" id="corregir">Corregir el pedido</button></div>
+      <form id="perfil" novalidate>
+        <h4>Completa tu perfil</h4>
+        <p>Así te damos tu detalle de cumpleaños y tus obsequios por volver. Es opcional.</p>
         <div class="par tres">
           <div><label for="dia">Cumpleaños</label><select id="dia" aria-label="Día de tu cumpleaños"><option value="">Día</option></select></div>
           <div><label for="mes" class="vacia" aria-hidden="true">&nbsp;</label><select id="mes" aria-label="Mes de tu cumpleaños"><option value="">Mes</option></select></div>
           <div><label for="gustos">Prefieres</label><select id="gustos"><option value="">De todo</option><option>Dulce</option><option>Salado</option></select></div>
         </div>
-        <label for="para">¿Para quién es?</label>
-        <select id="para"><option value="">Sin especificar</option><option>Para mi casa</option><option>Para regalar</option><option>Para una fecha especial</option></select>
-        <label for="alimentacion">Alergias o alimentación</label>
-        <input type="text" id="alimentacion" maxlength="200" aria-describedby="ayudaAl">
-        <p class="nota" id="ayudaAl">No tienes que contarlo. Si lo escribes, autorizas a Sara a usarlo solo para preparar tus pedidos.</p>
-        <label for="referido">¿Quién te recomendó?</label>
-        <input type="text" id="referido" maxlength="60" placeholder="Solo el nombre">
-      </details>
-      <label class="casilla"><input type="checkbox" id="autoriza"><span>Autorizo a Sara a guardar mis datos para atender mis pedidos y llevar mi historial de compras.</span></label>
-      <label class="casilla"><input type="checkbox" id="mensajes"><span>Quiero que me escriba por mi cumpleaños, para avisarme de sabores nuevos o recordarme mi próximo frasco (opcional).</span></label>
-      <details class="mas aviso"><summary>Cómo se cuidan tus datos</summary>
-        <p>Sara Patiño, de Sana Cuchara Rebelde, guarda tu nombre, celular, pedidos y lo que elijas contarle. Los usa para entregar tus pedidos, reconocerte como cliente y darte obsequios. No los vende ni los comparte, salvo lo necesario para entregarte el pedido.</p>
-        <p>Puedes pedirle que te los muestre, los corrija o los borre, y retirar tu autorización, en <a href="https://www.instagram.com/sana.cuchara.rebelde" target="_blank" rel="noopener">@sana.cuchara.rebelde</a>. Si no quedas conforme, puedes acudir a la Superintendencia de Industria y Comercio.</p>
-      </details>
-      <label for="mensaje">Así queda tu mensaje</label>
-      <textarea id="mensaje" readonly></textarea>
-      <div class="acc"><button class="btn" type="button" id="copiar">1. Copiar mi pedido</button><a class="btn" id="enviar" target="_blank" rel="noopener"></a></div>
-      <p id="aviso" role="status"></p>
-    </form>
+        <div class="campo"><label for="referido">¿Quién te recomendó?</label><input type="text" id="referido" maxlength="60" placeholder="Solo el nombre"></div>
+        <label class="casilla"><input type="checkbox" id="mensajes"><span>Quiero que me escriban por mi cumpleaños, para avisarme de sabores nuevos o recordarme mi próximo frasco.</span></label>
+        <div class="acc"><a class="btn" id="guardar" target="_blank" rel="noopener" role="button" href="#perfil">Guardar mi perfil</a></div>
+        <p id="avisoPerfil" role="status"></p>
+      </form>
+      <div class="cuida">
+        <h4>Cuando llegue</h4>
+        <ul><li>Guarda las mermeladas en la nevera después de abrirlas.</li><li>Usa siempre una cuchara limpia y seca, y cierra bien el frasco.</li><li>Los frascos son de vidrio: no los pases de la nevera al calor de golpe.</li><li>Si un frasco llega roto por el transporte, te lo reponemos. Mándanos una foto el día que lo recibas.</li></ul>
+      </div>
+      <button class="enlace" type="button" id="nuevo">Hacer otro pedido</button>
+    </div>
   </div>
 </section>
 
@@ -639,9 +672,9 @@ footer img{width:150px}
   <div>
     <article><h3>¿Las mermeladas tienen azúcar?</h3><p>Están endulzadas con panela. Si necesitas un producto sin azúcar añadido, la crema de maní no lleva.</p></article>
     <article><h3>¿De qué fruta son?</h3><p>Hay dos. La de frutos rojos lleva mora, fresa, arándanos y canela. La de frutos amarillos lleva uchuva, mango, piña, maracuyá y jengibre.</p></article>
-    <article><h3>¿Cuánto tarda un pedido en Medellín?</h3><p>Llega al día siguiente. El domicilio sale del centro y se paga según la tarifa de la app.</p></article>
+    <article><h3>¿Cuánto tarda un pedido en Medellín?</h3><p>Si pides antes de las 3 p. m., llega al día siguiente. El domicilio sale del centro: al elegir tu zona ves un valor aproximado, y pagas la tarifa de la app.</p></article>
     <article><h3>¿Hacen envíos a otras ciudades de Colombia?</h3><p>Sí, a ciudades principales. El envío cuesta $18.300 y puede cambiar según la transportadora.</p></article>
-    <article><h3>¿Cómo puedo pagar?</h3><p>Con Nequi o con Bre-B, desde la app de tu banco. Eliges el método al armar el pedido y Sara te envía los datos cuando te lo confirma.</p></article>
+    <article><h3>¿Cómo puedo pagar?</h3><p>Con Nequi o con Bre-B, desde la app de tu banco. Eliges el método al armar el pedido y te enviamos los datos por WhatsApp cuando lo confirmamos.</p></article>
     <article><h3>¿Qué es el ghee y cómo se usa?</h3><p>Es mantequilla clarificada: se cocina hasta separar la grasa de la leche. Sirve para cocinar, dorar o untar.</p></article>
     <article><h3>¿Cómo se prepara la golden milk?</h3><p>Es una mezcla de especias secas que se disuelve en leche o en bebida vegetal caliente para hacer leche de oro.</p></article>
     <article><h3>¿Qué productos tienen maní o frutos secos?</h3><p>La crema de maní, la crema de almendras y la granola, que lleva almendras y marañón. Si tienes una alergia, consulta con Sara antes de pedir cualquier producto.</p></article>
@@ -669,99 +702,163 @@ footer img{width:150px}
 <script>
 {
 /* Los productos y precios se editan en el menú (data-precio y texto) y en los datos para buscadores del <head>.
-   WHATSAPP: si se escribe un número con 57 al inicio, el botón abre WhatsApp en vez de Instagram. */
-const WHATSAPP = '';
-const INSTAGRAM = 'https://ig.me/m/sana.cuchara.rebelde';
-const ENVIO_NACIONAL = 18300;
-/* Dirección del registro en el Drive de Sara (termina en /exec). Vacía: el pedido solo va en el mensaje. */
+   Lo demás se ajusta aquí: */
+const WHATSAPP = '573192485738';
+/* Dirección del registro en el Drive de Sara (termina en /exec). Vacía: el pedido llega solo por WhatsApp. */
 const REGISTRO = '';
+/* Número de Nequi y llave de Bre-B. Vacíos: el cliente los pide en el mensaje. */
+const PAGOS = {'Nequi': '', 'Bre-B': ''};
+/* Domicilio aproximado desde el centro, de menos a más. Estimado: falta que Sara lo confirme. */
+const ZONAS = [['Centro, Laureles o El Poblado', 8000, 16000], ['Envigado o Sabaneta', 17000, 24000], ['Itagüí, Bello o La Estrella', 16000, 26000], ['Otro barrio o municipio cercano', 0, 0]];
+const ENVIO_NACIONAL = 18300;
+/* Hora límite (de 0 a 24) para que llegue al día siguiente. Por confirmar con Sara. */
+const CORTE = 15;
+/* Obsequio según la compra del trimestre. Por confirmar con Sara; en su hoja están en Ajustes. */
+const OBSEQUIOS = [[2, 'una muestra de un producto nuevo para ti'], [3, 'la clave del recetario rebelde'], [5, 'un frasco de mermelada de 220 g']];
+
 const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = i => document.getElementById(i), pesos = n => '$' + String(n).replace(/\B(?=(\d{3})+$)/g, '.');
 const items = [...document.querySelectorAll('.paso')].map(c => ({c, id: c.dataset.id, precio: +c.dataset.precio, nombre: c.dataset.nombre}));
-let q = {};
-try { const s = JSON.parse(localStorage.sanaCuchara || '{}'); q = s.q || {}; $('nombre').value = s.nombre || ''; $('celular').value = s.celular || ''; if (s.cliente) $('forma').elements.cliente.value = s.cliente; if (s.otra) $('otra').checked = true; if (s.pago) $('forma').elements.pago.value = s.pago; } catch {}
-
+const forma = $('forma').elements, v = i => $(i).value.trim();
 const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 for (let i = 1; i < 32; i++) $('dia').add(new Option(i, i));
 MESES.forEach((m, i) => $('mes').add(new Option(m, i + 1)));
-const v = i => $(i).value.trim();
-const celular = () => { const n = v('celular').replace(/\D/g, '').replace(/^57(?=3\d{9}$)/, ''); return /^3\d{9}$/.test(n) ? n : ''; };
-let datos = {}, copiado = null, intento = null;
-/* Resalta el paso que sigue; si el pedido cambia, hay que copiarlo otra vez */
-const paso = () => {
-  const ya = copiado === $('mensaje').value;
-  $('copiar').hidden = !!WHATSAPP;
-  $('copiar').textContent = ya ? '✓ Pedido copiado' : '1. Copiar mi pedido';
-  $('enviar').textContent = WHATSAPP ? 'Enviar por WhatsApp' : '2. Abrir Instagram y pegar';
-  $('copiar').classList.toggle('luego', ya); $('enviar').classList.toggle('luego', !WHATSAPP && !ya);
-};
+ZONAS.forEach(z => $('zona').add(new Option(z[0], z[0])));
+
+/* Fecha y hora de Medellín, aunque el teléfono esté en otra zona horaria */
+const bogota = (d = new Date()) => new Date(d.getTime() - 5 * 36e5);
+const trimestre = t => { const d = bogota(new Date(t)); return d.getUTCFullYear() * 4 + Math.floor(d.getUTCMonth() / 3); };
+const limpia = t => { const n = String(t).replace(/\D/g, '').replace(/^57(?=3\d{9}$)/, ''); return /^3\d{9}$/.test(n) ? n : ''; };
+const nuevoId = () => { const abc = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; return `SC-${bogota().getUTCFullYear()}-` + [...crypto.getRandomValues(new Uint8Array(4))].map(n => abc[n % abc.length]).join(''); };
+
+/* Lo que recuerda este dispositivo: carrito, datos de entrega, compras y pedidos por anotar */
+let mem = {};
+try { mem = JSON.parse(localStorage.sanaCuchara || '{}'); } catch {}
+const recuerda = o => { Object.assign(mem, o); try { localStorage.sanaCuchara = JSON.stringify(mem); } catch {} };
+let q = mem.q || {}, id = nuevoId(), datos = {}, texto = '', enRegistro = null;
+const ponDatos = () => { for (const k of ['nombre', 'direccion', 'ciudad', 'zona']) if (mem[k] && !v(k)) $(k).value = mem[k]; };
+$('celular').value = mem.celular || ''; ponDatos();
+if (mem.hist?.length) forma.cliente.value = 'viejo'; else if (mem.cliente) forma.cliente.value = mem.cliente;
+if (mem.otra) $('otra').checked = true;
+if (mem.pago) forma.pago.value = mem.pago;
+
+const comprasAntes = () => { const c = limpia(v('celular')); return Math.max((mem.hist || []).filter(h => h.c === c && h.id !== id && trimestre(h.t) === trimestre(Date.now())).length, enRegistro?.celular === c ? enRegistro.compras : 0); };
 const pinta = () => {
-  const el = items.filter(i => q[i.id] > 0), otra = $('otra').checked, nombre = $('nombre').value.trim(), pago = $('forma').elements.pago.value, cliente = $('forma').elements.cliente.value;
+  const el = items.filter(i => q[i.id] > 0), otra = $('otra').checked, pago = forma.pago.value, cliente = forma.cliente.value;
   const sub = el.reduce((t,i) => t + i.precio * q[i.id], 0), uds = el.reduce((t,i) => t + q[i.id], 0), caja = q.caja > 0;
   for (const i of items) { const c = i.c, n = q[i.id] || 0; c.querySelector('output').textContent = n; c.classList.toggle('hay', n > 0); c.querySelector('button').disabled = !n; }
   $('lista').innerHTML = el.length ? el.map(i => `<li><span>${q[i.id]} × ${i.nombre}</span><span>${i.precio ? pesos(i.precio * q[i.id]) : 'A convenir'}</span></li>`).join('') : '<li>Todavía no has elegido nada. Agrega productos desde el menú.</li>';
-  const env = otra && uds ? ENVIO_NACIONAL : 0;
-  $('envio').innerHTML = `<span>Envío</span><span>${otra ? pesos(ENVIO_NACIONAL) : 'Tarifa de la app'}</span>`;
-  $('total').textContent = pesos(sub + env);
-  $('nota').textContent = (otra ? '' : 'El total no incluye el domicilio. ') + (caja ? 'El valor de la caja se acuerda con Sara.' : '');
-  $('mensaje').value = [`Hola, Sara${nombre ? '. Soy ' + nombre : ''}. Quiero hacer un pedido${el.length ? ':' : '.'}`,
-    ...el.map(i => `• ${q[i.id]} × ${i.nombre}${i.precio ? ' (' + pesos(i.precio * q[i.id]) + ')' : ''}`),
-    ...(el.length ? [`Envío: ${otra ? 'otra ciudad (' + pesos(ENVIO_NACIONAL) + ')' : 'Medellín'}`, `Total: ${pesos(sub + env)}${otra ? '' : ' más domicilio'}${caja ? ' más la caja' : ''}`, `Pago: ${pago}`] : []),
-    ...(el.length && !otra && v('hora') ? [`Recibo: ${v('hora').toLowerCase()}`] : []),
-    ...(v('celular') ? [`Celular: ${v('celular')} (${cliente === 'viejo' ? 'ya soy cliente' : 'primera compra'})`] : []),
-    ...(v('dia') && v('mes') ? [`Cumpleaños: ${v('dia')} de ${MESES[v('mes') - 1]}`] : []),
-    ...(v('gustos') ? [`Prefiero: ${v('gustos').toLowerCase()}`] : []),
-    ...(v('para') ? [v('para')] : []),
-    ...(v('alimentacion') ? [`Alergias o alimentación: ${v('alimentacion')}`] : []),
-    ...(v('referido') ? [`Me recomendó: ${v('referido')}`] : []),
-    ...($('autoriza').checked ? [`Autorizo guardar mis datos. Mensajes: ${$('mensajes').checked ? 'sí' : 'no'}.`] : [])].join('\n');
-  $('recibe').hidden = otra;
-  datos = {nombre, celular: celular(), cliente, productos: el.map(i => `${q[i.id]} × ${i.nombre}`).join(', '), frascos: uds, total: sub + env, ciudad: otra ? 'Otra ciudad' : 'Medellín', pago, hora: otra ? '' : v('hora'),
-    dia: v('dia'), mes: v('mes'), gustos: v('gustos'), para: v('para'), alimentacion: v('alimentacion'), referido: v('referido'), autoriza: $('autoriza').checked, mensajes: $('mensajes').checked};
-  paso();
-  $('enviar').href = WHATSAPP ? `https://wa.me/${WHATSAPP}?text=${encodeURIComponent($('mensaje').value)}` : INSTAGRAM;
+  const z = ZONAS.find(x => x[0] === v('zona')), rango = z && z[2] ? `${pesos(z[1])} a ${pesos(z[2])}` : '';
+  const env = otra && uds ? ENVIO_NACIONAL : 0, total = sub + env;
+  $('envio').innerHTML = `<span>${otra ? 'Envío' : 'Domicilio aproximado'}</span><span>${otra ? pesos(ENVIO_NACIONAL) : rango || (z ? 'Tarifa de la app' : 'Elige tu zona')}</span>`;
+  $('total').textContent = pesos(total);
+  $('nota').textContent = (otra ? 'La transportadora puede cambiar la tarifa. ' : 'El total no incluye el domicilio: se paga aparte, según la tarifa de la app. ') + (caja ? 'El valor de la caja lo acordamos por WhatsApp.' : '');
+  $('enMedellin').hidden = $('recibe').hidden = otra; $('enOtra').hidden = !otra;
+  const ya = bogota(), aTiempo = ya.getUTCHours() < CORTE, dia = new Date(ya.getTime() + (aTiempo ? 1 : 2) * 864e5), corte = `${CORTE % 12 || 12} ${CORTE < 12 ? 'a. m.' : 'p. m.'}`;
+  const fecha = `${['domingo','lunes','martes','miércoles','jueves','viernes','sábado'][dia.getUTCDay()]} ${dia.getUTCDate()} de ${MESES[dia.getUTCMonth()]}`;
+  $('llega').textContent = otra ? 'Te confirmamos el tiempo de entrega por WhatsApp.' : aTiempo ? `Si pides y pagas hoy antes de las ${corte}, llega el ${fecha}.` : `Hoy ya pasó la hora de corte (${corte}). Tu pedido llega el ${fecha}.`;
+  /* Obsequio del trimestre */
+  const n = comprasAntes() + 1, hoy = OBSEQUIOS.find(o => o[0] === n), sig = OBSEQUIOS.find(o => o[0] > n), meta = OBSEQUIOS.at(-1)[0];
+  $('regalo').hidden = !uds || !(hoy || sig);
+  $('regalo').firstElementChild.textContent = hoy ? `Con este pedido completas ${n} compras en el trimestre y te regalamos ${hoy[1]}.` : sig ? `Este es tu pedido número ${n} del trimestre. En el número ${sig[0]} te regalamos ${sig[1]}.` : '';
+  $('regalo').lastElementChild.innerHTML = Array.from({length: meta}, (_, i) => `<i${i < n ? ' class="si"' : ''}></i>`).join('');
+  const lugar = otra ? v('ciudad') : v('zona');
+  datos = {accion: 'pedido', id, nombre: v('nombre'), celular: limpia(v('celular')), cliente, productos: el.map(i => `${q[i.id]} × ${i.nombre}`).join(', '), frascos: uds, total, ciudad: lugar, direccion: v('direccion'), pago, hora: otra ? '' : v('hora'), alimentacion: v('alimentacion'), autoriza: $('autoriza').checked};
+  texto = [`Hola, Sana Cuchara.${datos.nombre ? ' Soy ' + datos.nombre + '.' : ''} Quiero hacer este pedido:`, '', `*Pedido ${id}*`,
+    ...el.map(i => `• ${q[i.id]} × ${i.nombre}${i.precio ? ': ' + pesos(i.precio * q[i.id]) : ' (a convenir)'}`),
+    ...(otra ? [`Envío: ${pesos(ENVIO_NACIONAL)}`] : []), `*Total: ${pesos(total)}*${otra ? '' : ' más domicilio' + (rango ? ' (aprox. ' + rango + ')' : '')}${caja ? ' más la caja' : ''}`, '',
+    `Entrega: ${[lugar, datos.direccion || (cliente === 'viejo' ? 'la dirección de siempre' : '')].filter(Boolean).join(', ')}`,
+    ...(otra ? [] : [`Recibo: ${(datos.hora || 'a cualquier hora').toLowerCase()}`]),
+    PAGOS[pago] ? `Pago: ${pago}, a ${PAGOS[pago]}. Te envío el comprobante por aquí.` : `Pago: ${pago}. Quedo pendiente de los datos para pagar.`,
+    `Celular: ${v('celular')} (${cliente === 'viejo' ? 'ya soy cliente' : 'primera compra'})`,
+    ...(datos.alimentacion ? [`Notas o alergias: ${datos.alimentacion}`] : [])].join('\n');
+  $('mensaje').textContent = texto;
+  $('enviar').href = $('otraVez').href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`;
   $('barra').textContent = `Ver pedido (${uds})${sub ? ' · ' + pesos(sub) : ''}`;
   barra(uds);
-  try { localStorage.sanaCuchara = JSON.stringify({q, nombre: $('nombre').value, celular: $('celular').value, cliente, otra, pago}); } catch {}
 };
 let enPedido = false, total = 0;
 const barra = n => { if (n !== undefined) total = n; $('barra').hidden = !total || enPedido; };
 const mira = new IntersectionObserver(e => { enPedido = e[0].isIntersecting; barra(); });
 mira.observe($('pedido'));
-/* Copiar y abrir van en dos toques: en el iPhone, abrir Instagram en el mismo toque interrumpe la copia */
-const copia = async () => {
-  const m = $('mensaje'), texto = m.value; let ok = false; intento = texto;
-  m.focus({preventScroll: true}); m.select(); m.setSelectionRange(0, texto.length);
-  try { ok = document.execCommand('copy'); } catch {}
-  try { await navigator.clipboard.writeText(texto); ok = true; } catch {}
-  if (ok) { copiado = texto; m.setSelectionRange(0, 0); m.blur(); paso(); $('enviar').focus({preventScroll: true}); }
-  $('aviso').textContent = ok ? 'Pedido copiado. Ahora abre Instagram, deja presionado el campo «Mensaje…», toca Pegar y envíalo.'
-    : 'Tu navegador no dejó copiar. Deja presionado el texto de arriba, elige Copiar y luego abre Instagram.';
+const guardaCarrito = () => recuerda({q, celular: v('celular'), nombre: v('nombre'), cliente: forma.cliente.value, otra: $('otra').checked, pago: forma.pago.value});
+$('productos').addEventListener('click', e => { const b = e.target.closest('.paso button'); if (!b) return; const id = b.closest('.paso').dataset.id; q[id] = Math.max(0, Math.min(99, (q[id] || 0) + +b.dataset.s)); pinta(); guardaCarrito(); });
+$('forma').addEventListener('input', e => { e.target.removeAttribute('aria-invalid'); $('aviso').textContent = ''; pinta(); guardaCarrito(); });
+$('forma').addEventListener('submit', e => { e.preventDefault(); $('enviar').click(); });
+
+/* Registro en la hoja de Sara. Si falla la red, el pedido queda en este dispositivo y se anota en la próxima visita. */
+const manda = async d => { const r = await fetch(REGISTRO, {method: 'POST', keepalive: true, body: JSON.stringify(d)}); return r.json(); };
+const anota = async d => {
+  if (!REGISTRO) return false;
+  recuerda({cola: [...(mem.cola || []).filter(x => x.id !== d.id || x.accion !== d.accion), d].slice(-5)});
+  return vacia(d);
 };
-$('productos').addEventListener('click', e => { const b = e.target.closest('.paso button'); if (!b) return; const id = b.closest('.paso').dataset.id; q[id] = Math.max(0, Math.min(99, (q[id] || 0) + +b.dataset.s)); pinta(); });
-$('forma').addEventListener('input', e => { e.target.removeAttribute('aria-invalid'); pinta(); });
+const vacia = async mio => {
+  let ok = false;
+  for (const d of mem.cola || []) {
+    try { const r = await manda(d); if (r.estado === 'espera') continue; recuerda({cola: mem.cola.filter(x => x !== d)}); if (d === mio) ok = r.estado === 'ok'; } catch { break; }
+  }
+  return ok;
+};
+if (REGISTRO && mem.cola?.length) vacia();
+
+/* Cliente que vuelve. La hoja solo responde si el celular existe y cuántas compras lleva: nunca su nombre ni su dirección. */
+const reconoce = async () => {
+  const c = limpia(v('celular'));
+  if (forma.cliente.value !== 'viejo' || !c) { $('conocido').textContent = ''; return; }
+  const aqui = mem.hist?.some(h => h.c === c);
+  if (aqui) ponDatos();
+  $('conocido').textContent = aqui ? '¡Qué bueno verte otra vez! Ya pusimos tus datos.' : '';
+  if (REGISTRO && enRegistro?.celular !== c) try {
+    const r = await manda({accion: 'consulta', celular: c});
+    if (r.estado === 'ok' && limpia(v('celular')) === c) enRegistro = {celular: c, existe: r.existe === true, compras: +r.compras || 0};
+  } catch {}
+  if (!aqui && enRegistro?.celular === c) $('conocido').textContent = enRegistro.existe ? '¡Qué bueno verte otra vez! Si es la dirección de siempre, déjala vacía.' : 'No encontramos ese celular. Con este pedido te registramos.';
+  pinta();
+};
+$('celular').addEventListener('change', reconoce);
+forma.cliente.forEach(r => r.addEventListener('change', reconoce));
+
 /* Falta algo: lo señala y no deja enviar */
 const completo = () => {
-  const falta = !datos.frascos ? [$('productos'), 'Agrega al menos un producto desde el menú.'] : !datos.nombre ? [$('nombre'), 'Escribe tu nombre.']
-    : !datos.celular ? [$('celular'), 'Escribe tu celular: son 10 números y empieza por 3.'] : !datos.autoriza ? [$('autoriza'), 'Marca la autorización para que Sara pueda guardar tu pedido.'] : null;
+  const conocido = datos.cliente === 'viejo' && enRegistro?.celular === datos.celular && enRegistro.existe, otra = $('otra').checked;
+  const falta = !datos.frascos ? [null, 'Agrega al menos un producto desde el menú.'] : !datos.celular ? ['celular', 'Escribe tu celular: son 10 números y empieza por 3.']
+    : !datos.nombre ? ['nombre', 'Escribe tu nombre.'] : !datos.ciudad ? [otra ? 'ciudad' : 'zona', otra ? 'Escribe tu ciudad.' : 'Elige tu zona.']
+    : !datos.direccion && !conocido ? ['direccion', 'Escribe el barrio y la dirección.'] : !datos.autoriza ? ['autoriza', 'Marca la autorización para poder guardar tu pedido.'] : null;
   if (!falta) return true;
   $('aviso').textContent = falta[1];
-  if (falta[0] !== $('productos')) { falta[0].setAttribute('aria-invalid', 'true'); falta[0].focus(); }
+  if (falta[0]) { $(falta[0]).setAttribute('aria-invalid', 'true'); $(falta[0]).focus(); }
   return false;
 };
-let ultimo = '', idPedido = '';
-const registra = () => {
-  if (!REGISTRO) return;
-  const t = JSON.stringify(datos); if (t === ultimo) return;
-  ultimo = t; idPedido = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
-  fetch(REGISTRO, {method: 'POST', mode: 'no-cors', keepalive: true, body: JSON.stringify({...datos, id: idPedido})}).catch(() => { ultimo = ''; });
-};
-$('forma').addEventListener('submit', e => e.preventDefault());
-$('copiar').addEventListener('click', () => { if (completo()) { copia(); registra(); } });
-$('enviar').addEventListener('click', e => { if (!completo()) return e.preventDefault();
-  if (!WHATSAPP && intento !== $('mensaje').value) { e.preventDefault(); $('aviso').textContent = 'Primero toca «Copiar mi pedido».'; $('copiar').focus(); return; }
-  registra(); });
-pinta();
+$('enviar').addEventListener('click', e => {
+  pinta();
+  if (!completo()) return e.preventDefault();
+  const d = {...datos};
+  recuerda({q: {}, nombre: d.nombre, celular: d.celular, direccion: d.direccion || mem.direccion, ciudad: v('ciudad'), zona: v('zona'), otra: $('otra').checked, pago: d.pago,
+    hist: [...(mem.hist || []).filter(h => h.id !== id), {id, c: d.celular, t: Date.now()}].slice(-30)});
+  $('listoId').textContent = id; $('anotado').textContent = '';
+  $('comoPagar').textContent = PAGOS[d.pago] ? `Para pagar: ${d.pago}, ${PAGOS[d.pago]}. Envíanos el comprobante por el mismo chat.` : `Por ese chat te enviamos los datos para pagar con ${d.pago}.`;
+  anota(d).then(ok => { if (ok) $('anotado').textContent = '✓ Ya quedó anotado en nuestro registro.'; });
+  setTimeout(() => { $('forma').hidden = true; $('listo').hidden = false; $('listoT').focus({preventScroll: true}); (innerWidth < 761 ? $('listo') : $('pedido')).scrollIntoView({behavior: 'auto'}); }, 250);
+});
+$('corregir').addEventListener('click', () => { $('forma').hidden = false; $('listo').hidden = true; pinta(); guardaCarrito(); });
+$('nuevo').addEventListener('click', () => { q = {}; id = nuevoId(); $('alimentacion').value = ''; forma.cliente.value = 'viejo'; $('forma').hidden = false; $('listo').hidden = true; pinta(); guardaCarrito(); reconoce(); $('menu').scrollIntoView(); });
+
+/* Perfil, después del pedido. Sin registro conectado, se envía por el mismo chat. */
+const perfil = () => ({accion: 'perfil', id, celular: datos.celular, dia: v('dia') && v('mes') ? v('dia') : '', mes: v('dia') && v('mes') ? v('mes') : '', gustos: v('gustos'), referido: v('referido'), mensajes: $('mensajes').checked});
+$('perfil').addEventListener('submit', e => { e.preventDefault(); $('guardar').click(); });
+$('guardar').addEventListener('click', e => {
+  const p = perfil();
+  if (!p.dia && !p.gustos && !p.referido && !p.mensajes) { e.preventDefault(); $('avisoPerfil').textContent = v('dia') || v('mes') ? 'Elige el día y el mes de tu cumpleaños.' : 'Cuéntanos al menos una cosa.'; return; }
+  if (REGISTRO) {
+    e.preventDefault(); $('avisoPerfil').textContent = 'Guardando…';
+    anota(p).then(ok => { $('avisoPerfil').textContent = ok ? '✓ Listo, gracias. Ya lo tenemos en cuenta.' : 'No hay buena señal. Lo guardamos aquí y lo enviamos en tu próxima visita.'; });
+    return;
+  }
+  e.currentTarget.href = `https://wa.me/${WHATSAPP}?text=` + encodeURIComponent([`Mi perfil, pedido ${id}:`, ...(p.dia ? [`Cumpleaños: ${p.dia} de ${MESES[p.mes - 1]}`] : []), ...(p.gustos ? [`Prefiero: ${p.gustos.toLowerCase()}`] : []), ...(p.referido ? [`Me recomendó: ${p.referido}`] : []), `Acepto mensajes: ${p.mensajes ? 'sí' : 'no'}`].join('\n'));
+  $('avisoPerfil').textContent = 'Toca enviar en WhatsApp y lo guardamos.';
+});
+pinta(); reconoce();
 
 /* Fotos de cada producto: deslizar, flechas o puntos */
 for (const plato of document.querySelectorAll('.plato')) {

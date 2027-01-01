@@ -620,18 +620,18 @@ footer img{width:150px}
         <p>Sara Patiño, de Sana Cuchara Rebelde, guarda tu nombre, celular, dirección, pedidos y lo que elijas contarnos. Los usamos para entregar tus pedidos, reconocerte como cliente y darte obsequios. No los vendemos ni los compartimos, salvo lo necesario para entregarte el pedido. Tu dirección también queda en este dispositivo para no pedírtela otra vez.</p>
         <p>Puedes pedirnos que te los mostremos, los corrijamos o los borremos, y retirar tu autorización, en <a href="https://www.instagram.com/sana.cuchara.rebelde" target="_blank" rel="noopener">@sana.cuchara.rebelde</a>. Si no quedas conforme, puedes acudir a la Superintendencia de Industria y Comercio.</p>
       </details>
-      <p class="pega">Tu pedido se copia solo. En el chat de Instagram, <b>pégalo y envíalo</b>.</p>
+      <p class="pega">Se abre el chat de Instagram. Si tu pedido no aparece escrito, <b>pégalo</b>: ya va copiado.</p>
       <div class="acc"><a class="btn" id="enviar" target="_blank" rel="noopener">Enviar pedido por Instagram</a></div>
       <p id="aviso" role="status"></p>
     </form>
     <div id="listo" hidden>
       <h3 tabindex="-1" id="listoT">Tu pedido <span id="listoId"></span> está listo</h3>
-      <p id="copiado">Ya está copiado. Pégalo en el chat de Instagram y envíalo. En el celular, deja presionado el campo del mensaje y toca <b>Pegar</b>.</p>
+      <p id="copiado">Envíalo en el chat de Instagram. Si no aparece escrito, deja presionado el campo del mensaje y toca <b>Pegar</b>.</p>
       <textarea id="aMano" readonly hidden aria-label="Tu pedido, para copiar"></textarea>
       <p id="comoPagar"></p>
       <p class="nota" id="anotado" role="status"></p>
       <div class="acc"><a class="btn luego" id="otraVez" target="_blank" rel="noopener">Copiar y abrir otra vez</a><button class="btn luego" type="button" id="corregir">Corregir el pedido</button></div>
-      <form id="perfil" novalidate>
+      <form id="perfil" novalidate hidden>
         <h4>Completa tu perfil</h4>
         <p>Así te damos tu detalle de cumpleaños y tus obsequios por volver. Es opcional.</p>
         <div class="par tres">
@@ -641,7 +641,7 @@ footer img{width:150px}
         </div>
         <div class="campo"><label for="referido">¿Quién te recomendó?</label><input type="text" id="referido" maxlength="60" placeholder="Solo el nombre"></div>
         <label class="casilla"><input type="checkbox" id="mensajes"><span>Quiero que me escriban por mi cumpleaños, para avisarme de sabores nuevos o recordarme mi próximo frasco.</span></label>
-        <div class="acc"><a class="btn" id="guardar" target="_blank" rel="noopener" role="button" href="#perfil">Guardar mi perfil</a></div>
+        <div class="acc"><button class="btn" id="guardar">Guardar mi perfil</button></div>
         <p id="avisoPerfil" role="status"></p>
       </form>
       <div class="cuida">
@@ -734,6 +734,8 @@ footer img{width:150px}
 /* Los productos y precios se editan en el menú (data-precio y texto) y en los datos para buscadores del <head>.
    Lo demás se ajusta aquí: */
 const INSTAGRAM = 'https://ig.me/m/sana.cuchara.rebelde';
+/* ?text= no es oficial: algunas versiones de Instagram escriben el mensaje y otras lo ignoran. Por eso también se copia. */
+const chat = () => INSTAGRAM + '?text=' + encodeURIComponent(texto);
 /* Dirección del registro en el Drive de Sara (termina en /exec). Vacía: el pedido llega solo por Instagram. */
 const REGISTRO = '';
 /* Número de Nequi y llave de Bre-B. Vacíos: el cliente los pide en el mensaje. */
@@ -802,7 +804,7 @@ const pinta = () => {
     PAGOS[pago] ? `Pago: ${pago}, a ${PAGOS[pago]}. Te envío el comprobante por aquí.` : `Pago: ${pago}. Quedo pendiente de los datos para pagar.`,
     `Celular: ${v('celular')} (${cliente === 'viejo' ? 'ya soy cliente' : 'primera compra'})`,
     ...(datos.alimentacion ? [`Notas o alergias: ${datos.alimentacion}`] : [])].join('\n');
-  $('enviar').href = $('otraVez').href = $('guardar').href = INSTAGRAM;
+  $('enviar').href = $('otraVez').href = chat();
   $('barra').textContent = `Ver pedido (${uds})${sub ? ' · ' + pesos(sub) : ''}`;
   barra(uds);
 };
@@ -815,7 +817,7 @@ $('productos').addEventListener('click', e => { const b = e.target.closest('.pas
 $('forma').addEventListener('input', e => { e.target.removeAttribute('aria-invalid'); $('aviso').textContent = ''; pinta(); guardaCarrito(); });
 $('forma').addEventListener('submit', e => { e.preventDefault(); $('enviar').click(); });
 
-/* Instagram no deja abrir el chat con el texto escrito: se copia en el mismo toque, antes de que el enlace abra la app. */
+/* Se copia en el mismo toque, antes de que el enlace abra la app. */
 const copia = t => {
   let ok = false;
   const pon = e => { e.clipboardData.setData('text/plain', t); e.preventDefault(); ok = true; };
@@ -831,7 +833,7 @@ const copia = t => {
 const copiaYAbre = (e, t, falla) => {
   if (copia(t)) return;
   e.preventDefault();
-  (navigator.clipboard?.writeText(t) ?? Promise.reject()).then(() => { location.href = INSTAGRAM; }, falla);
+  (navigator.clipboard?.writeText(t) ?? Promise.reject()).then(() => { location.href = chat(); }, falla);
 };
 const sinCopia = () => {
   $('copiado').textContent = 'Tu teléfono no dejó copiar. Copia este texto y pégalo en el chat de Instagram.';
@@ -897,19 +899,15 @@ $('otraVez').addEventListener('click', e => { if ($('aMano').hidden) copiaYAbre(
 $('corregir').addEventListener('click', () => { $('forma').hidden = false; $('listo').hidden = true; pinta(); guardaCarrito(); });
 $('nuevo').addEventListener('click', () => { q = {}; id = nuevoId(); $('alimentacion').value = ''; forma.cliente.value = 'viejo'; $('forma').hidden = false; $('listo').hidden = true; pinta(); guardaCarrito(); reconoce(); $('menu').scrollIntoView(); });
 
-/* Perfil, después del pedido. Sin registro conectado, se envía por el mismo chat. */
-const perfil = () => ({accion: 'perfil', id, celular: datos.celular, dia: v('dia') && v('mes') ? v('dia') : '', mes: v('dia') && v('mes') ? v('mes') : '', gustos: v('gustos'), referido: v('referido'), mensajes: $('mensajes').checked});
-$('perfil').addEventListener('submit', e => { e.preventDefault(); $('guardar').click(); });
-$('guardar').addEventListener('click', e => {
-  const p = perfil();
-  if (!p.dia && !p.gustos && !p.referido && !p.mensajes) { e.preventDefault(); $('avisoPerfil').textContent = v('dia') || v('mes') ? 'Elige el día y el mes de tu cumpleaños.' : 'Cuéntanos al menos una cosa.'; return; }
-  if (REGISTRO) {
-    e.preventDefault(); $('avisoPerfil').textContent = 'Guardando…';
-    anota(p).then(ok => { $('avisoPerfil').textContent = ok ? '✓ Listo, gracias. Ya lo tenemos en cuenta.' : 'No hay buena señal. Lo guardamos aquí y lo enviamos en tu próxima visita.'; });
-    return;
-  }
-  copiaYAbre(e, [`Mi perfil, pedido ${id}:`, ...(p.dia ? [`Cumpleaños: ${p.dia} de ${MESES[p.mes - 1]}`] : []), ...(p.gustos ? [`Prefiero: ${p.gustos.toLowerCase()}`] : []), ...(p.referido ? [`Me recomendó: ${p.referido}`] : []), `Acepto mensajes: ${p.mensajes ? 'sí' : 'no'}`].join('\n'), () => { $('avisoPerfil').textContent = 'Tu teléfono no dejó copiar. Cuéntanoslo en el chat.'; });
-  $('avisoPerfil').textContent = 'Ya está copiado: pégalo en el chat y envíalo.';
+/* Perfil, después del pedido. Va solo a la hoja de Sara, nunca al chat: sin registro conectado no se muestra. */
+$('perfil').hidden = !REGISTRO;
+$('perfil').addEventListener('submit', async e => {
+  e.preventDefault();
+  const fecha = v('dia') && v('mes'), p = {accion: 'perfil', id, celular: datos.celular, dia: fecha ? v('dia') : '', mes: fecha ? v('mes') : '', gustos: v('gustos'), referido: v('referido'), mensajes: $('mensajes').checked};
+  if (!fecha && (v('dia') || v('mes'))) { $('avisoPerfil').textContent = 'Elige el día y el mes de tu cumpleaños.'; return; }
+  if (!fecha && !p.gustos && !p.referido && !p.mensajes) { $('avisoPerfil').textContent = 'Cuéntanos al menos una cosa.'; return; }
+  $('avisoPerfil').textContent = 'Guardando…';
+  $('avisoPerfil').textContent = await anota(p) ? '✓ Listo, gracias. Ya lo tenemos en cuenta.' : 'No hay buena señal. Lo guardamos aquí y lo enviamos en tu próxima visita.';
 });
 pinta(); reconoce();
 
